@@ -1,0 +1,164 @@
+ek_chuah_aec:
+  meta:
+    schema_version: aec-1
+    session_id: 2026-11-18-002-Indagacion
+    consolidado_por: Guardian
+    project: ek-chuah
+  inscripciones:
+  - local_id: i1
+    premisa: 'El Guardian leyo en la pieza fisica del modulo de puerta Kenworth la
+      marca Tyco y los numeros 964567-2 (15 pines) y 964567-3 (12 pines), y no habia
+      podido consolidar una posicion de compra. Hacia falta saber si existe un header
+      de PCB comercial que corresponda a esa pieza y cual es su geometria, para poder
+      dibujar la huella del modulo sustituto.
+
+      '
+    busqueda:
+    - 9-966140-2 TE Connectivity header 15 position price stock
+    resultados_crudos:
+    - fuente: digikey.com (ficha 9-966140-2, TE Connectivity AMP Connectors)
+      texto: Connector Header Through Hole, Right Angle 15 position 0.197" (5.00mm)
+    conclusion: 'Lectura: el TE 9-966140-2 es un header de PCB de orificio pasante,
+      en angulo recto, de 15 posiciones en 3 filas y paso de 5.00 mm entre espadas.
+      La ficha de TE declara 3.5 mm de "centerline"; esa cifra no es el paso entre
+      espadas. La medicion de banco del Guardian del mismo dia (espada de 3 mm, separacion
+      de 2.1 mm, 5.5 mm entre filas) concuerda con la ficha de Digi-Key. Lectura sin
+      ancla: la ficha de te.com lo describe como "15 Position, 3 Row". Que el numero
+      964567-2 moldeado en la pieza corresponda al 9-966140-2 solo lo afirma un vendedor
+      de compatibles (lectura sin ancla); la concordancia geometrica la respalda,
+      sin probarla. La ficha de te.com es lectura, no ancla. Los extractos provienen
+      del texto devuelto por la herramienta de busqueda, no de una captura del navegador.
+
+      '
+    inferidor:
+      model: estratega/claude-fable-5-2
+      ts: '2026-11-18T15:00:00-06:00'
+  - local_id: i2
+    premisa: 'Identificado el header 9-966140-2 como candidato, hacia falta saber
+      si se puede comprar hoy y en que plazo, porque el conector es el mayor riesgo
+      de abasto del modulo sustituto.
+
+      '
+    busqueda:
+    - 9-966140-2 TE Connectivity header 15 position price stock
+    resultados_crudos:
+    - fuente: digikey.com (ficha 9-966140-2, TE Connectivity AMP Connectors)
+      texto: Manufacturer Standard Lead Time · 10 Weeks
+    conclusion: 'Lectura: al 2026-11-18 el 9-966140-2 es comprable pero con abasto
+      delgado. Digi-Key declara 10 semanas de plazo de fabrica. Lecturas sin ancla
+      del mismo dia: Future lo lista a 4.30 USD sin existencia; Digi-Key lo muestra
+      a 6.21 USD por pieza; un distribuidor britanico tenia 201 piezas en multiplos
+      de 15; existen compatibles chinos entre 0.10 y 2.00 USD con minimo de 10 piezas.
+      El precio y la existencia son foto fechada y caducan pronto.
+
+      '
+    inferidor:
+      model: estratega/claude-fable-5-2
+      ts: '2026-11-18T15:00:00-06:00'
+  - local_id: i3
+    premisa: 'El AEC ya tenia el relevador EX2-2U1S como activo y con existencia al
+      2026-11-15. Al cotizar el modulo sustituto hacia falta saber si su abasto seguia
+      normal, porque es pieza de fuente unica en el diseno.
+
+      '
+    busqueda:
+    - EX2-2U1S KEMET relay price stock lifecycle
+    resultados_crudos:
+    - fuente: digikey.com.mx (ficha EX2-2U1S, KEMET)
+      texto: DigiKey no puede aceptar pedidos en espera en este momento
+    conclusion: 'Lectura: al 2026-11-18 Digi-Key Mexico conserva existencia del EX2-2U1S
+      (23,976 piezas, 3.74 USD por unidad) pero declara abasto restringido y no acepta
+      pedidos en espera. Es una senal de riesgo para el segundo lote que no estaba
+      en el grano del 2026-11-15. Lecturas sin ancla: LCSC lo ofrecia desde 2.60 USD
+      con 58 piezas; un agregador le estima 2 anos de vida restante. Conviene tener
+      identificado un sustituto de forma, ajuste y funcion.
+
+      '
+    inferidor:
+      model: estratega/claude-fable-5-2
+      ts: '2026-11-18T15:00:00-06:00'
+  - local_id: i4
+    premisa: 'El skill de cotizacion de hardware sumaba arancel e IVA como terminos
+      planos. Para calcular el costo aterrizado de piezas importadas por paqueteria
+      hacia falta la regla vigente del procedimiento simplificado en Mexico.
+
+      '
+    busqueda:
+    - tasa global importación paquetería mensajería México 2026 Regla 3.7.35 33.5%
+    resultados_crudos:
+    - fuente: anam.gob.mx (Mensajeria y paqueteria)
+      texto: Se aplicará al valor de las mismas una tasa global del 33.5%.
+    conclusion: 'Lectura: al 2026-11-18 la importacion por mensajeria y paqueteria
+      bajo procedimiento simplificado paga una tasa global general de 33.5% sobre
+      el valor, que sustituye al IGI y al IVA. Lecturas sin ancla del mismo dia: con
+      trato T-MEC desde Estados Unidos o Canada la tasa baja a 17% entre 50 y 117
+      USD y a 19% por encima, con limite de 2,500 USD por envio. No quedo resuelto
+      si el trato T-MEC aplica por procedencia del envio o por origen de la mercancia;
+      lo cierra un agente aduanal. La regla cambia con cada resolucion de modificaciones
+      a las RGCE: re-verificar antes de cada cotizacion.
+
+      '
+    inferidor:
+      model: estratega/claude-fable-5-2
+      ts: '2026-11-18T15:00:00-06:00'
+  necesidad:
+    pregunta: 'Que cuesta y que tan disponible es, puesto en Mexico, el juego de piezas
+      del modulo de puerta sustituto (Kenworth T600/T660/T800), y en particular si
+      el conector leido de la pieza fisica tiene un equivalente comercial comprable.
+
+      '
+    gatillo: explicito:'Aplica el skill de cotización a la información en los archivos
+      que te compartí' y, sobre el plan de busqueda presentado, '1 lo autorizo' (Guardian,
+      2026-11-18)
+    origen_nodo: null
+  consultas:
+  - formulacion: 9-966140-2 TE Connectivity header 15 position price stock
+    referencias:
+    - local_id: r1
+      url: https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/9-966140-2/2054556
+      content_hash: 4ef799b9c4b3d5c077b8f101bc2ad0f7bffd9c67008016125cfaffceb2977aea
+      capture_ts: '2026-11-21T12:12:35'
+      fecha_fuente: capture
+      estatus: viva
+  - formulacion: EX2-2U1S KEMET relay price stock lifecycle
+    referencias:
+    - local_id: r2
+      url: https://www.digikey.com.mx/es/products/detail/kemet/EX2-2U1S/10515692
+      content_hash: 1d484a62af5c0a3360c25cb6ed5870db9f194523783d2528bf4247cff3489e1b
+      capture_ts: '2026-11-21T12:12:36'
+      fecha_fuente: capture
+      estatus: viva
+  - formulacion: tasa global importación paquetería mensajería México 2026 Regla 3.7.35
+      33.5%
+    referencias:
+    - local_id: r3
+      url: https://www.anam.gob.mx/mensajeria-y-paqueteria/
+      content_hash: 1f4d67dd0c9be519c3280f4578caf473235d8625bad64fab9866b36c199e67ac
+      capture_ts: '2026-11-21T12:12:37'
+      fecha_fuente: capture
+      estatus: viva
+  afirmaciones:
+  - txt: El TE Connectivity 9-966140-2 es un header de PCB de orificio pasante en
+      angulo recto, de 15 posiciones y paso de 5.00 mm.
+    tipo: claim
+    estatus: afirmado
+    survived_from: r1
+    inferida_por: i1
+  - txt: El 2026-11-18 Digi-Key declaraba 10 semanas de plazo de fabrica para el header
+      TE 9-966140-2.
+    tipo: claim
+    estatus: afirmado
+    survived_from: r1
+    inferida_por: i2
+  - txt: El 2026-11-18 Digi-Key Mexico tenia existencia del relevador KEMET EX2-2U1S
+      pero no aceptaba pedidos en espera por abasto restringido.
+    tipo: claim
+    estatus: afirmado
+    survived_from: r2
+    inferida_por: i3
+  - txt: El 2026-11-18 la pagina de mensajeria y paqueteria de la ANAM fijaba una
+      tasa global de 33.5% sobre el valor para la importacion por procedimiento simplificado.
+    tipo: claim
+    estatus: afirmado
+    survived_from: r3
+    inferida_por: i4
