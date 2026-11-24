@@ -1,0 +1,81 @@
+ek_chuah_aec:
+  meta:
+    schema_version: aec-1
+    session_id: 2026-11-23-001-Indagacion
+    consolidado_por: Guardian
+    project: ek-chuah
+  inscripciones:
+  - local_id: i1
+    premisa: 'El Guardian fijo el regulador del modulo de puerta sustituto en la variante
+      TLS810B1EJV50 (PG-DSO-8 con pad expuesto), por soldabilidad manual. El AEC solo
+      tenia la variante LDV50 (TSON-10) y a nivel comercial. Para autorar el simbolo
+      y la huella en KiCad hacian falta el patillaje y la geometria del encapsulado
+      de la variante EJ.
+
+      '
+    busqueda:
+    - TLS810B1EJV50 datasheet pin configuration PG-DSO-8 exposed pad
+    resultados_crudos:
+    - fuente: Infineon, hoja TLS810B1xxV50 Rev. 1.2 (2016-12-20), seccion 6.4, pagina
+        21 de 25; copia servida por LCSC
+      texto: TLS810B1 is not self protected against reverse polarity faults.
+    conclusion: 'Lectura visual de la hoja en el navegador del Guardian. Patillaje
+      (Figura 2 y tabla 3.2): pin 1 entrada I, pin 3 habilitacion EN, pin 4 masa GND,
+      pin 8 salida Q; pines 2, 5, 6 y 7 sin conexion; pad expuesto a masa y al area
+      de disipacion. Pines 1 a 4 en un lado y 5 a 8 en el opuesto, con el 8 frente
+      al 1. EN lleva resistencia interna a masa: sin conectar, el regulador queda
+      apagado. Geometria (Figura 6): cuerpo de 4.9 x 3.9 mm (+/- 0.1), 6 mm entre
+      puntas de terminales (+/- 0.2), paso de 1.27 mm, ancho de terminal de 0.41 mm
+      (+/- 0.09), apoyo de 0.64 mm (+/- 0.25), altura maxima de 1.7 mm, separacion
+      del plano de asiento de 0 a 0.1 mm; pad expuesto de 3 mm a lo largo de las filas
+      por 2.65 mm (+/- 0.2 ambos); referencia JEDEC MS-012 variacion BA. La hoja no
+      trae patron de soldadura ni el sufijo numerico del encapsulado. La seccion 6.4
+      dice que el dispositivo no se protege solo contra inversion de polaridad y pide
+      un diodo externo. Riesgos aceptados: la URL es una copia de distribuidor, no
+      la del fabricante; no se comprobo si existe una revision posterior a la 1.2;
+      no se comprobo si el host baja para el substrato.
+
+      '
+    inferidor:
+      model: estratega/claude-fable-5-2
+      ts: '2026-11-23T19:00:46-06:00'
+  necesidad:
+    pregunta: 'Cual es el patillaje y la geometria del encapsulado PG-DSO-8 con pad
+      expuesto del regulador TLS810B1EJV50, para autorar su simbolo y su huella en
+      KiCad en el modulo de puerta sustituto.
+
+      '
+    gatillo: explicito:'es indispensable el patillaje y su geometría indagalos' (Guardian,
+      2026-11-23, tras ratificar el regulador TLS810B1EJV50XUMA1)
+    origen_nodo: null
+  consultas:
+  - formulacion: TLS810B1EJV50 datasheet pin configuration PG-DSO-8 exposed pad
+    referencias:
+    - local_id: r1
+      url: https://atta.szlcsc.com/upload/public/pdf/source/20210726/C540274_A986A9F929379F5C18506B3A79723BF6.pdf
+      content_hash: 96c375064dd80693798e6cd63dc2e3cd864b206c05ad564da2734adbecb09ef9
+      capture_ts: '2026-11-24T11:56:18'
+      fecha_fuente: capture
+      estatus: viva
+  afirmaciones:
+  - txt: En el TLS810B1EJV50 (PG-DSO-8 EP, hoja Rev. 1.2 del 2016-12-20) el pin 1
+      es la entrada I, el pin 3 la habilitacion EN, el pin 4 la masa GND y el pin
+      8 la salida Q; los pines 2, 5, 6 y 7 no se conectan y el pad expuesto va a masa.
+    tipo: claim
+    estatus: afirmado
+    survived_from: r1
+    inferida_por: i1
+  - txt: El PG-DSO-8 EP del TLS810B1EJV50 mide 4.9 x 3.9 mm de cuerpo, 6 mm entre
+      puntas de terminales, paso de 1.27 mm, ancho de terminal de 0.41 mm y altura
+      maxima de 1.7 mm, con pad expuesto de 3 x 2.65 mm; referencia JEDEC MS-012 variacion
+      BA.
+    tipo: claim
+    estatus: afirmado
+    survived_from: r1
+    inferida_por: i1
+  - txt: 'El TLS810B1 no se protege por si mismo contra inversion de polaridad: la
+      hoja Rev. 1.2 pide un diodo externo.'
+    tipo: claim
+    estatus: afirmado
+    survived_from: r1
+    inferida_por: i1
