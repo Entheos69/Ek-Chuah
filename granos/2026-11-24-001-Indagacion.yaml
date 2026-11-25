@@ -1,0 +1,194 @@
+ek_chuah_aec:
+  meta:
+    schema_version: aec-1
+    session_id: 2026-11-24-001-Indagacion
+    consolidado_por: Guardian
+    project: ek-chuah
+  inscripciones:
+  - local_id: i1
+    premisa: 'El Taller ya convierte formato estructurado (.kicad_sch / .qet) a redes.json
+      (Nivel 1). Falta el Nivel 2: partir de un dibujo ajeno (PDF o imagen de un esquematico)
+      y llegar a datos de conectividad. El AEC solo tenia granos de foto-de-placa
+      a netlist. La SOL de CodeTaller (2026-11-24T16:34-06:00) propone componer schem2net
+      con kicad_a_redes bajo el supuesto de que schem2net exporta .kicad_sch, y pide
+      evaluar licencia y estado de schem2net y deep_schematics para decidir entre
+      componer o escribir un extractor propio.
+
+      '
+    busqueda:
+    - git clone --filter=blob:none --no-checkout https://github.com/rzadevv/schem2net
+    - git clone --filter=blob:none --no-checkout https://github.com/johnshearing/deep_schematics
+    - git clone --filter=blob:none --no-checkout https://github.com/sphrd/SchematicNetlist
+    - Netlistify schematic image to netlist arXiv
+    - https://arxiv.org/abs/2601.22114
+    - https://arxiv.org/abs/2607.01609
+    - https://ars.copernicus.org/articles/22/61/2024/
+    resultados_crudos:
+    - fuente: github.com/rzadevv/schem2net README.md (commit bf2e29c)
+      texto: It writes JSON, KiCad netlists and an HTML review report.
+    - fuente: github.com/rzadevv/schem2net CHANGELOG.md (commit bf2e29c)
+      texto: Remove editable KiCad project generation and its roundtrip command.
+    - fuente: github.com/johnshearing/deep_schematics README.md (commit 82059b6)
+      texto: it should not be re-guessed by a language model
+    - fuente: github.com/sphrd/SchematicNetlist README.md (commit 3558ca7)
+      texto: OCR reads about 60 % of the words of a clean vector page
+    conclusion: 'Lectura del Estratega, re-derivable de los cuatro archivos fijados
+      a commit. (1) El supuesto central de la SOL no se sostiene en el estado actual
+      de schem2net: su changelog sin liberar retira la generacion de proyecto KiCad
+      editable; lo que escribe es un netlist de KiCad, un JSON intermedio (esquema
+      schem2net/ir@0.1) y un reporte HTML. No hay .kicad_sch que pasarle a kicad_a_redes.
+      La composicion viable cambia de forma: PDF vectorial -> schem2net -> netlist
+      KiCad o JSON intermedio -> adaptador nuevo y corto a redes.json, con revision
+      humana de los avisos como paso obligatorio, no opcional. (2) schem2net es el
+      candidato mas serio de los tres pero se declara experimental: sus dos evaluaciones
+      independientes dan 91.02 % de exactitud de pines en un panel mayormente KiCad
+      y 68.90 % en uno de cinco generadores, con error silencioso cercano a 1 %. La
+      cifra "77 componentes / 57 redes / 13 avisos" es un ejemplo de uso y el propio
+      README dice que no es un benchmark. Medido por clon el 2026-11-24: 208 commits,
+      primero 2026-09-29, ultimo 2026-11-24; proyecto de menos de dos meses, muy activo,
+      de un solo autor aparente. (3) deep_schematics no es una herramienta llave en
+      mano: es un skill de Claude Code con extraccion geometrica por script mas un
+      pase humano/vision, probado sobre un unico plano de control industrial hecho
+      en DraftSight; su artefacto maestro lo escribio una persona y no se regenera.
+      Vale como metodo y como precedente para los planos de control del Taller, no
+      como dependencia. Medido por clon: 74 commits, ultimo 2026-10-25. (4) SchematicNetlist
+      apunta a HSPICE y Excel, no a KiCad; su dato util es la medida del costo de
+      no tener vector. La SOL decia "la mitad de etiquetas"; el README dice 60 % de
+      palabras, 80 % de designadores y 50 % de numeros de pin. Medido por clon: 13
+      commits, ultimo 2026-11-16. (5) Las tres licencias de codigo son permisivas
+      (Apache-2.0, MIT, MIT). El riesgo legal esta en los cinco activos aprendidos
+      de schem2net, cuya procedencia el autor declara sin revisar; por eso tiene deshabilitada
+      la publicacion del paquete. (6) Entorno: schem2net pide Python 3.11 o mayor
+      y PDFium, NumPy, SciPy, Pydantic y Typer; instalarlo pasa por la compuerta del
+      Guardian. Si corre en Python 3.14 no se midio. LECTURA SIN ANCLA (camino imagen/ML;
+      leida por herramienta de busqueda, sin captura verbatim por falta de navegador
+      en esta sesion; no sostiene afirmaciones de este grano): los dos identificadores
+      de arXiv de SINA son dos articulos distintos del mismo grupo, uno del 2026-01-29
+      (reporta 96.47 %) y uno ampliado del 2026-07-02 (reporta 96.67 %, esquemas de
+      CI y de placa); el primero usa GPT-4o para generar el netlist final, es decir,
+      depende de un modelo cerrado. No vi que evaluen dibujos a mano. Netlistify (MLCAD
+      2025) tiene copia publica en research.nvidia.com y se dirige a esquemas analogicos
+      de CI. El articulo de Advances in Radio Science 22, 61-75 (2024) es "From Schematics
+      to Netlists", licencia CC BY 4.0, entrenado con PDF de Microchip; la SOL lo
+      describia como marco de convertidores de potencia y eso no lo pude confirmar.
+      El enlace de flux.ai se dejo fuera por ser material comercial. Known-unknown:
+      ninguna de las tres herramientas se corrio sobre un PDF real del Taller; todo
+      lo anterior es lo que los autores declaran.
+
+      '
+    inferidor:
+      model: estratega/claude-fable-5-2
+      ts: '2026-11-24T17:41:31-06:00'
+  necesidad:
+    pregunta: 'Que herramientas abiertas convierten un esquematico dibujado (PDF vectorial)
+      en datos de conectividad, con que licencia, estado y exactitud declarada, y
+      si el Nivel 2 del interprete de planos del Taller puede resolverse componiendo
+      una de ellas con el convertidor que ya existe en vez de escribir un extractor
+      propio.
+
+      '
+    gatillo: explicito:'procede con SOL1 hoy no hay granos previos' (Guardian, 2026-11-24,
+      sobre la SOL de CodeTaller 'Consolidar como grano AEC el panorama del interprete
+      de planos Nivel 2', tras el analisis y la propuesta del Estratega)
+    origen_nodo: null
+  consultas:
+  - formulacion: git clone --filter=blob:none --no-checkout https://github.com/rzadevv/schem2net
+    referencias:
+    - local_id: r1
+      url: https://raw.githubusercontent.com/rzadevv/schem2net/bf2e29cbadbfcea8d004c57f6af098b220d847c3/README.md
+      content_hash: 0e6d71e8e1f8c9a264c5ff8a6cb3df6cb5141bd6d45ee30a8183fca4d225ed2e
+      capture_ts: '2026-11-24T18:34:41'
+      fecha_fuente: capture
+      estatus: viva
+    - local_id: r2
+      url: https://raw.githubusercontent.com/rzadevv/schem2net/bf2e29cbadbfcea8d004c57f6af098b220d847c3/CHANGELOG.md
+      content_hash: 54f4349581a42bd6c0ed354e8ed8f14ec8418a24dad49a01344d938a202f4970
+      capture_ts: '2026-11-24T18:34:41'
+      fecha_fuente: capture
+      estatus: viva
+  - formulacion: git clone --filter=blob:none --no-checkout https://github.com/johnshearing/deep_schematics
+    referencias:
+    - local_id: r3
+      url: https://raw.githubusercontent.com/johnshearing/deep_schematics/82059b648c9306238091082dde022e5c66a00ff0/README.md
+      content_hash: 9d1b779060603692606db6cd7a9be8b5f087643656f8b039ed82371ee16b1535
+      capture_ts: '2026-11-24T18:34:41'
+      fecha_fuente: capture
+      estatus: viva
+  - formulacion: git clone --filter=blob:none --no-checkout https://github.com/sphrd/SchematicNetlist
+    referencias:
+    - local_id: r4
+      url: https://raw.githubusercontent.com/sphrd/SchematicNetlist/3558ca70f72b4f6440e9d61fa9724c86ba4c86a4/README.md
+      content_hash: 887544420ebe161b0475e8f7b4a3c3cce6a49b3aa5eb45b04acf62b0aac8b8fa
+      capture_ts: '2026-11-24T18:34:41'
+      fecha_fuente: capture
+      estatus: viva
+  afirmaciones:
+  - txt: schem2net (commit bf2e29c del 2026-11-24) lee PDF vectoriales de esquematicos
+      y escribe JSON, netlist de KiCad y un reporte HTML de revision; no hace OCR
+      y omite las paginas escaneadas.
+    tipo: claim
+    estatus: afirmado
+    survived_from: r1
+    inferida_por: i1
+  - txt: El changelog sin liberar de schem2net (commit bf2e29c) retira la generacion
+      de proyecto KiCad editable y su comando de ida y vuelta, y tambien las exportaciones
+      de lista de materiales y SPICE; el comando export escribe directamente un netlist
+      de KiCad.
+    tipo: claim
+    estatus: afirmado
+    survived_from: r2
+    inferida_por: i1
+  - txt: 'schem2net reporta dos evaluaciones independientes congeladas: 68.90 % de
+      exactitud de pines con 1.33 % de error silencioso en un panel de 59 disenos
+      de cinco generadores (2026-11-11), y 91.02 % con 1.10 % en un panel de 63 disenos
+      mayormente KiCad (2026-11-05); el proyecto se declara software experimental.'
+    tipo: claim
+    estatus: afirmado
+    survived_from: r1
+    inferida_por: i1
+  - txt: El codigo de schem2net es Apache-2.0, pero sus cinco activos aprendidos tienen
+      procedencia y permisos pendientes de revision; el repositorio no es una version
+      de produccion aprobada y la publicacion del paquete esta deshabilitada.
+    tipo: claim
+    estatus: afirmado
+    survived_from: r1
+    inferida_por: i1
+  - txt: deep_schematics extrae por script la geometria de la capa vectorial del PDF
+      (conductores, uniones, texto) y deja la interpretacion de simbolos y etiquetas
+      a un pase humano o de vision que resuelve una cola de revision; el netlist maestro
+      sale de un archivo escrito a mano que el propio repositorio declara no regenerable.
+    tipo: claim
+    estatus: afirmado
+    survived_from: r3
+    inferida_por: i1
+  - txt: 'deep_schematics (commit 82059b6) esta empaquetado como skill de Claude Code
+      con licencia MIT para codigo y documentacion, y declara un solo plano indexado
+      completo: 47 componentes, 131 terminales y 26 redes.'
+    tipo: claim
+    estatus: afirmado
+    survived_from: r3
+    inferida_por: i1
+  - txt: SchematicNetlist (commit 3558ca7, licencia MIT) lee el dibujo vectorial de
+      un PDF de esquematico y entrega un netlist HSPICE, un reporte Excel y un netlist
+      plano de conectividad en texto y JSON; se distribuye como ejecutable de Windows
+      y como paquete Python con linea de comandos.
+    tipo: claim
+    estatus: afirmado
+    survived_from: r4
+    inferida_por: i1
+  - txt: 'Segun su autor, en paginas escaneadas SchematicNetlist lee por OCR cerca
+      de 60 % de las palabras de una pagina vectorial limpia: alrededor de 80 % de
+      los designadores y 50 % de los numeros de pin.'
+    tipo: claim
+    estatus: afirmado
+    survived_from: r4
+    inferida_por: i1
+  - txt: 'Lectura del Estratega: la composicion ''PDF vectorial -> schem2net -> .kicad_sch
+      -> kicad_a_redes'' no es posible con schem2net en su commit bf2e29c porque ya
+      no genera esquematico KiCad; la composicion que queda es schem2net -> netlist
+      KiCad o JSON intermedio -> adaptador propio a redes.json, con revision humana
+      de los avisos.'
+    tipo: decision
+    estatus: afirmado
+    survived_from: r2
+    inferida_por: i1
