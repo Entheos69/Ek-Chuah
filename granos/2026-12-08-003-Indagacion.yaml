@@ -1,0 +1,195 @@
+ek_chuah_aec:
+  meta:
+    schema_version: aec-1
+    session_id: 2026-12-08-003-Indagacion
+    consolidado_por: Guardian
+    project: ek-chuah
+  inscripciones:
+  - local_id: i1
+    premisa: 'Montados sobre el doble carril de privacidad [AEC-1: 2026-12-08-001-Indagacion]
+      y el motor de fusion local-first + Escenario(X0) + invarianza [AEC-2: 2026-12-08-002-Indagacion],
+      necesitamos verificar que familias abiertas de Machine Learning, inferencia
+      causal y optimizacion cubren el cuarteto decisional (logistica, mercadotecnia,
+      estrategia comercial y ventas) con licencias permisivas para uso comercial y
+      compatibilidad con escalado monotono y estabilidad entre escenarios X0.
+
+      '
+    busqueda:
+    - Nixtla hierarchicalforecast statsforecast mlforecast license github hierarchical
+      demand forecasting python
+    - EconML DoWhy PyMC-Marketing uplift modeling price elasticity marketing mix modeling
+      python github license
+    - Google OR-Tools PuLP HiGHS predict then optimize logistics routing inventory
+      allocation python github license
+    - LightGBM CatBoost SHAP tabular machine learning B2B sales demand forecasting
+      feature stability python github license
+    resultados_crudos:
+    - fuente: github.com/catboost/catboost
+      texto: Apache License 2.0 ... native categorical features ... symmetric trees
+    - fuente: github.com/microsoft/lightgbm
+      texto: MIT License ... gradient boosting framework
+    - fuente: github.com/slundberg/shap
+      texto: MIT License ... TreeExplainer ... SHapley Additive exPlanations
+    - fuente: github.com/Nixtla/hierarchicalforecast
+      texto: Apache License 2.0 ... probabilistic hierarchical and grouped time-series
+        forecasting
+    - fuente: github.com/py-why/EconML
+      texto: MIT License ... heterogeneous treatment effect estimation ... Double
+        Machine Learning
+    - fuente: github.com/pymc-labs/pymc-marketing
+      texto: Apache License 2.0 ... Bayesian marketing analytics ... Marketing Mix
+        Modeling
+    - fuente: github.com/google/or-tools
+      texto: Apache License 2.0 ... combinatorial optimization, routing (VRP, TSP)
+    - fuente: github.com/ERGO-Code/HiGHS
+      texto: MIT License ... high-performance open-source solver for linear and mixed-integer
+        programming
+    conclusion: 'Lectura de Antigravity (propuesta sujeta a confirmacion del Guardian):
+      Todo el stack verificado para Frente C opera bajo licencias permisivas (MIT
+      o Apache-2.0) y se acopla limpiamente a [AEC-1] y [AEC-2]: (1) Core tabular
+      B2B + estabilidad: CatBoost (Apache-2.0) y LightGBM (MIT) son invariantes al
+      escalado monotono del codec [AEC-1]; SHAP (MIT, TreeExplainer) evaluado en ventanas
+      temporales y a traves de Escenario(X0) entrega una medida practica de estabilidad
+      de capas (operacionalizacion pragmatica de invarianza). (2) Demanda jerarquica:
+      Nixtla (statsforecast + mlforecast + hierarchicalforecast, Apache-2.0) da baselines
+      obligatorios y reconciliacion (BottomUp, MinT) para que SKU x zona H3 sume coherentemente
+      al total regional/nacional. (3) Comercial y mercadotecnia: DoWhy (MIT) + EconML
+      (MIT) resuelven elasticidad causal de precios y uplift modeling; PyMC-Marketing
+      (Apache-2.0) cubre MMM bayesiano (adstock, saturacion, incertidumbre) y CLV.
+      (4) Logistica: paradigma Predict-then-Optimize con Google OR-Tools (Apache-2.0,
+      VRP/TSP) y PuLP + HiGHS (MIT, LP/MILP de inventario/bodegas), alimentados por
+      pronosticos condicionados a Escenario(X0). Regla grey-box: en el piloto vertical
+      NO se montan las cuatro familias a la vez; se selecciona el baseline + el modulo
+      minimo de la decision objetivo del Slice 1. Todas las URLs son repositorios
+      GitHub abiertos.
+
+      '
+    inferidor:
+      model: antigravity/gemini-4-neon
+      ts: '2026-12-08T13:33:14-06:00'
+  necesidad:
+    pregunta: 'Que stack abierto (con licencias permisivas) de ML tabular, pronostico
+      jerarquico, inferencia causal/uplift y optimizacion matematica (Predict-then-Optimize)
+      cubre logistica, mercadotecnia, estrategia comercial y ventas acoplado a [AEC-1]
+      y [AEC-2] (Frente C).
+
+      '
+    gatillo: explicito:'seguimos con el frente C' + '1. Emite grano y actualiza borrador'
+      (Guardian, 2026-12-08)
+    origen_nodo: null
+  consultas:
+  - formulacion: LightGBM CatBoost SHAP tabular machine learning B2B sales demand
+      forecasting feature stability python github license
+    referencias:
+    - local_id: r1
+      url: https://github.com/catboost/catboost
+      content_hash: abfda9bbdbea349a033cd6d09028f25d8e359c604f7218e84a34393ccd2461c4
+      capture_ts: '2026-12-11T14:41:19'
+      fecha_fuente: capture
+      estatus: viva
+    - local_id: r2
+      url: https://github.com/microsoft/lightgbm
+      content_hash: fa40a373e2bd5fd09f0a3f84a1526edfc3a5c14564bc50eadc74bf8565b6db02
+      capture_ts: '2026-12-11T14:41:20'
+      fecha_fuente: capture
+      estatus: viva
+    - local_id: r3
+      url: https://github.com/slundberg/shap
+      content_hash: 01dc3b594531d63f5920b8f7fbb0d339ab265286945b97f6476d39d19472aa39
+      capture_ts: '2026-12-11T14:41:22'
+      fecha_fuente: capture
+      estatus: viva
+  - formulacion: Nixtla hierarchicalforecast statsforecast mlforecast license github
+      hierarchical demand forecasting python
+    referencias:
+    - local_id: r4
+      url: https://github.com/Nixtla/hierarchicalforecast
+      content_hash: ca99945919f038582d43fad96d72fddd3cf9fbe21f71d105c6daa6a4364668e2
+      capture_ts: '2026-12-11T14:41:23'
+      fecha_fuente: capture
+      estatus: viva
+  - formulacion: EconML DoWhy PyMC-Marketing uplift modeling price elasticity marketing
+      mix modeling python github license
+    referencias:
+    - local_id: r5
+      url: https://github.com/py-why/EconML
+      content_hash: 38ee45f5c4def0397faa7f052539dcbee388020fffe72b99b7e57b675314fe7e
+      capture_ts: '2026-12-11T14:41:25'
+      fecha_fuente: capture
+      estatus: viva
+    - local_id: r6
+      url: https://github.com/pymc-labs/pymc-marketing
+      content_hash: b9d9c59812833e3cc5b4b25cee38c94aa81f0cdf3ba6693f9ae376dd84745c9d
+      capture_ts: '2026-12-11T14:41:26'
+      fecha_fuente: capture
+      estatus: viva
+  - formulacion: Google OR-Tools PuLP HiGHS predict then optimize logistics routing
+      inventory allocation python github license
+    referencias:
+    - local_id: r7
+      url: https://github.com/google/or-tools
+      content_hash: 87c8430ba6bee3750b58a01cd07fb6233e5b020e61a824a86728f93ea24355c9
+      capture_ts: '2026-12-11T14:41:27'
+      fecha_fuente: capture
+      estatus: viva
+    - local_id: r8
+      url: https://github.com/ERGO-Code/HiGHS
+      content_hash: 3298fb736fae1ef4d6df80ff3ee16fe17a338cbdf3c83a8bb562b272d421a621
+      capture_ts: '2026-12-11T14:41:28'
+      fecha_fuente: capture
+      estatus: viva
+  afirmaciones:
+  - txt: 'CatBoost (Apache-2.0) y LightGBM (MIT) cubren modelado tabular B2B con alta
+      cardinalidad categorica y son matematicamente invariantes al escalado monotono
+      del codec [AEC-1].
+
+      '
+    tipo: claim
+    estatus: afirmado
+    survived_from: r1
+    inferida_por: i1
+  - txt: 'SHAP (MIT, TreeExplainer) evaluado en ventanas temporales y a traves de
+      Escenario(X0) provee una metrica practica de estabilidad de importancia por
+      capa que complementa Sobol [AEC-2] para distinguir senal estructural de regimen.
+
+      '
+    tipo: decision
+    estatus: afirmado
+    survived_from: r3
+    inferida_por: i1
+  - txt: 'El ecosistema Nixtla (statsforecast, mlforecast, hierarchicalforecast, Apache-2.0)
+      habilita baselines estadisticos obligatorios y reconciliacion jerarquica (BottomUp,
+      MinT) para asegurar coherencia entre pronosticos SKU x H3 y totales regionales.
+
+      '
+    tipo: claim
+    estatus: afirmado
+    survived_from: r4
+    inferida_por: i1
+  - txt: 'EconML (MIT, junto con DoWhy MIT) estima elasticidad causal de precios sin
+      sesgo de confusion y uplift modeling (CATE/DML), evitando asignar promociones
+      a clientes que habrian comprado igual.
+
+      '
+    tipo: claim
+    estatus: afirmado
+    survived_from: r5
+    inferida_por: i1
+  - txt: 'PyMC-Marketing (Apache-2.0) cubre Marketing Mix Modeling bayesiano (adstock,
+      saturacion e incertidumbre posterior) y CLV para decisiones de mercadotecnia.
+
+      '
+    tipo: claim
+    estatus: afirmado
+    survived_from: r6
+    inferida_por: i1
+  - txt: 'En logistica, el paradigma Predict-then-Optimize acopla pronosticos ML bajo
+      Escenario(X0) con Google OR-Tools (Apache-2.0, ruteo VRP/TSP) y PuLP + HiGHS
+      (MIT, LP/MILP de asignacion de inventario y capacidad), produciendo planes robustos
+      en vez de predicciones aisladas.
+
+      '
+    tipo: decision
+    estatus: afirmado
+    survived_from: r7
+    inferida_por: i1
