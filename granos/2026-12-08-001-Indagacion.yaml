@@ -1,0 +1,167 @@
+ek_chuah_aec:
+  meta:
+    schema_version: aec-1
+    session_id: 2026-12-08-001-Indagacion
+    consolidado_por: Guardian
+    project: ek-chuah
+  inscripciones:
+  - local_id: i1
+    premisa: 'Para definir un proyecto de procesamiento de capas de datos correlacionados
+      (logistica, mercadotecnia, estrategia comercial y ventas) con iteracion asistida
+      por IA, necesitamos verificar que tecnicas matematicas y herramientas open-source
+      permiten sanitizar/codificar entidades, magnitudes y geografia de forma reversible
+      y preservadora de estructura para ML sin abrir fugas por enlace multicapa ni
+      ataques de reconstruccion geometrica.
+
+      '
+    busqueda:
+    - reversible structure preserving data obfuscation pseudonymization tabular machine
+      learning python
+    - geospatial anonymization distance preserving transformation rotation translation
+      logistics machine learning
+    - quasi-identifiers linkage attack multi-layer dataset re-identification risk
+      k-anonymity python open source tool
+    - Microsoft Presidio reversible anonymization deanonymizer vault python LLM SDV
+      synthetic data
+    - github microsoft presidio license pycanon IFCA license sdv-dev SDV license BSL
+      MIT
+    - geometric data perturbation rotation translation privacy preserving machine
+      learning attack map matching vulnerability
+    - '"Geometric Data Perturbation for Privacy Preserving Outsourced Data Mining"
+      "Keke Chen" "Ling Liu" pdf OR doi OR arxiv OR springer'
+    - '"pyCANON" "A Python library to check the level of anonymity" github OR arxiv'
+    resultados_crudos:
+    - fuente: github.com/microsoft/presidio
+      texto: open-source data protection and de-identification SDK ... MIT License
+    - fuente: arxiv.org/abs/2208.07556 (pyCANON)
+      texto: 'pyCANON: A Python library to check the level of anonymity of a dataset'
+    - fuente: github.com/IFCA-Advanced-Computing/pycanon
+      texto: Apache License 2.0 ... k-anonymity, l-diversity, t-closeness
+    - fuente: github.com/sdv-dev/SDV
+      texto: Business Source License (BSL) 1.1 ... synthetic tabular data
+    - fuente: doi.org/10.1007/s10115-010-0362-4 (Chen & Liu, KAIS 2011)
+      texto: Geometric Data Perturbation for Privacy Preserving Outsourced Data Mining
+    conclusion: 'Lectura de Antigravity (propuesta sujeta a confirmacion del Guardian):
+      (1) En tabular, los arboles (LightGBM/XGBoost/RF) son invariantes a transformaciones
+      estrictamente monotonas y los modelos lineales/gradiente preservan estructura
+      bajo transformaciones afines reversibles, lo que permite un codec determinista
+      con boveda 100% local (entidades + escalas). (2) Re-falsacion critica en geografia:
+      la rotacion y traslacion preservan distancias pero son vulnerables a ataques
+      de reconstruccion (Procrustes ortogonal, ICA y map-matching contra redes viales);
+      por tanto las coordenadas reales NO deben salir a entornos externos — solo matrices
+      OD/costos escaladas o ejecucion 100% local. (3) Al cruzar capas correlacionadas,
+      tablas seguras por separado colapsan a k=1 por quasi-identificadores compuestos;
+      pyCANON (Apache-2.0) permite auditar ese riesgo programaticamente en Python.
+      (4) En herramientas: Presidio (MIT) cubre texto libre reversible; SDV (BSL 1.1
+      -> MIT a 4 anos, libre para uso interno, no reversible fila-a-fila) sirve para
+      el carril de desarrollo de codigo con IA sobre datos sinteticos; el nucleo reversible
+      tabular/coeficientes conviene construirlo como codec local ligero con boveda
+      cifrada + disciplina genoma-data. Nota de estabilidad de URL: doi.org/10.1007/s10115-010-0362-4
+      apunta a Springer (puede tener paywall al materializar); el resto son repos
+      GitHub y arXiv abiertos.
+
+      '
+    inferidor:
+      model: antigravity/gemini-4-neon
+      ts: '2026-12-08T13:05:41-06:00'
+  necesidad:
+    pregunta: 'Que tecnicas matematicas y herramientas abiertas permiten sanitizar
+      y codificar capas de datos correlacionados (entidades, magnitudes y geografia)
+      para iterar modelos ML con ayuda de IA y decodificar resultados en local sin
+      destruir senal ni exponerse a re-identificacion multicapa o reconstruccion geometrica
+      (Frente A).
+
+      '
+    gatillo: explicito:'Creo que el Frenta A debe operarse y reconsideramos segun
+      resultados' + 'Vamos por el primer grano, no poedmos aspirar procesarlo en el
+      momento asi que marcalo como referencia en la actual discusion' (Guardian, 2026-12-08)
+    origen_nodo: null
+  consultas:
+  - formulacion: github microsoft presidio license pycanon IFCA license sdv-dev SDV
+      license BSL MIT
+    referencias:
+    - local_id: r1
+      url: https://github.com/microsoft/presidio
+      content_hash: dfd1597ad444cbbac3147a909585c71f7654002d6a0ca7e1b71846bf35a81447
+      capture_ts: '2026-12-11T14:41:08'
+      fecha_fuente: capture
+      estatus: viva
+    - local_id: r2
+      url: https://github.com/IFCA-Advanced-Computing/pycanon
+      content_hash: d7bd069920d1410bfb235f0dbe2a346f8c89e2ffec93e5975b2be70aa6af910a
+      capture_ts: '2026-12-11T14:41:09'
+      fecha_fuente: capture
+      estatus: viva
+    - local_id: r4
+      url: https://github.com/sdv-dev/SDV
+      content_hash: 5dbc2584bbcf9b4f2899d0a9e9e3e96a7f1a7e525285f401f2c5b0c58e7a7a62
+      capture_ts: '2026-12-11T14:41:10'
+      fecha_fuente: capture
+      estatus: viva
+  - formulacion: '"pyCANON" "A Python library to check the level of anonymity" github
+      OR arxiv'
+    referencias:
+    - local_id: r3
+      url: https://arxiv.org/abs/2208.07556
+      content_hash: 3fbd104a603fc72d369b81899ef1bcf84e75aa5db834521bb28fcb8e38c30d03
+      capture_ts: '2026-12-11T14:41:10'
+      fecha_fuente: capture
+      estatus: viva
+  - formulacion: '"Geometric Data Perturbation for Privacy Preserving Outsourced Data
+      Mining" "Keke Chen" "Ling Liu" pdf OR doi OR arxiv OR springer'
+    referencias:
+    - local_id: r5
+      url: https://doi.org/10.1007/s10115-010-0362-4
+      content_hash: 799225c195d18c7e618853910a78a50ba9beb5b8a5bebe86d831baadcad5e44a
+      capture_ts: '2026-12-11T14:41:12'
+      fecha_fuente: capture
+      estatus: viva
+  afirmaciones:
+  - txt: 'Microsoft Presidio (MIT) provee deteccion de PII y operadores reversibles
+      (Encrypt + DeanonymizeEngine) utiles para columnas de texto libre, pero no resuelve
+      por si solo re-identificacion tabular multicapa ni escalado de magnitudes.
+
+      '
+    tipo: claim
+    estatus: afirmado
+    survived_from: r1
+    inferida_por: i1
+  - txt: 'pyCANON (IFCA-CSIC, Apache-2.0, arXiv:2208.07556) permite auditar en Python
+      9 modelos de privacidad (k-anonymity, l-diversity, t-closeness, entre otros)
+      para medir el colapso de anonimato al cruzar quasi-identificadores entre capas.
+
+      '
+    tipo: claim
+    estatus: afirmado
+    survived_from: r2
+    inferida_por: i1
+  - txt: 'SDV (Synthetic Data Vault, BSL 1.1 con conversion a MIT a 4 anos; libre
+      para uso interno) genera tablas sinteticas que preservan esquema y correlaciones
+      para desarrollar codigo con IA sin exponer filas reales, aunque no es reversible
+      fila-a-fila.
+
+      '
+    tipo: claim
+    estatus: afirmado
+    survived_from: r4
+    inferida_por: i1
+  - txt: 'La perturbacion geometrica (rotacion + traslacion) preserva distancias para
+      ML pero es vulnerable a reconstruccion (Procrustes, ICA, map-matching contra
+      redes viales); las coordenadas reales no deben salir de local — para IA externa
+      usar carril de codigo sobre esquema/sintetico o matrices OD/costos escaladas.
+
+      '
+    tipo: decision
+    estatus: afirmado
+    survived_from: r5
+    inferida_por: i1
+  - txt: 'Arquitectura propuesta Frente A (doble carril): (1) carril principal de
+      codigo donde la IA itera sobre esquema/sintetico y la ejecucion corre 100% local
+      sobre datos reales; (2) carril analitico reversible con codec y boveda local
+      (entidades + escalado afin + texto con Presidio + auditoria multicapa con pyCANON).
+
+      '
+    tipo: decision
+    estatus: afirmado
+    survived_from: r3
+    inferida_por: i1

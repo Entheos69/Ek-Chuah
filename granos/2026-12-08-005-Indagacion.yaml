@@ -1,0 +1,125 @@
+ek_chuah_aec:
+  meta:
+    schema_version: aec-1
+    session_id: 2026-12-08-005-Indagacion
+    consolidado_por: Guardian
+    project: ek-chuah
+  inscripciones:
+  - local_id: i1
+    premisa: 'El Guardian detecto una omision estructural en la arquitectura v0.3:
+      cuando existen multiples proveedores, multiples regiones de origen o multiples
+      bodegas, forzar la proveeduria dentro de Escenario(X0) no salva el modelo (confunde
+      variables de decision con entorno, explota la dimensionalidad de X0 y deja ciego
+      el Landed Cost real). Necesitamos verificar formulaciones abiertas y librerias
+      Python para: (a) optimizacion de red multi-escalon con multi-sourcing y MOQ;
+      (b) inventario de seguridad multi-escalon (MEIO) bajo lead time estocastico;
+      y (c) programacion estocastica en dos etapas acoplada a Escenario(X0).
+
+      '
+    busqueda:
+    - multi-echelon supply chain network optimization multi-sourcing MOQ lead time
+      landed cost MILP python NetworkX PuLP HiGHS
+    - multi-echelon inventory optimization MEIO stockpyl python github license stochastic
+      lead time safety stock
+    - two-stage stochastic programming supply chain disruption multi-sourcing scenarios
+      python Pyomo mpi-sppy github license
+    resultados_crudos:
+    - fuente: github.com/networkx/networkx
+      texto: BSD-3-Clause ... directed graph representing a 3-echelon supply chain
+    - fuente: github.com/LarrySnyder/stockpyl
+      texto: MIT License ... Multi-Echelon Inventory Optimization (MEIO) ... SSM ...
+        GSM
+    - fuente: github.com/Pyomo/mpi-sppy
+      texto: two-stage stochastic programming ... Progressive Hedging ... Pyomo
+    conclusion: 'Lectura de Antigravity (propuesta sujeta a confirmacion del Guardian):
+      (1) La arquitectura [AEC-1]..[AEC-4] se extiende limpiamente de 1 escalon (outbound-only)
+      a 2 escalones acoplados (Proveedor/Origen -> Bodega -> Zona H3) sin reemplazar
+      el solver principal: NetworkX (BSD-3-Clause) modela la topologia dirigida y
+      atributos de arco (Landed Cost, lead time, MOQ, capacidad) mientras PuLP + HiGHS
+      (MIT, [AEC-3]) resuelven el MILP multi-escalon con variables binarias para MOQ
+      (MOQ*y <= x <= Cap*y) y conservacion de flujo en bodegas. (2) Para inventario
+      de seguridad bajo lead time estocastico y riesgo de desabasto aguas arriba,
+      Stockpyl (LarrySnyder/stockpyl, MIT) provee algoritmos MEIO (SSM y GSM) y simulacion
+      temporal nativa en Python. (3) El puente matematico riguroso entre Proveeduria
+      y Escenario(X0) [AEC-2] es la Programacion Estocastica en Dos Etapas: Etapa
+      1 (Here-and-Now: contratos base, multi-sourcing y asignacion de capacidad antes
+      de X0) y Etapa 2 (Recourse: re-ruteo a proveedor de respaldo o compra spot tras
+      realizarse la disrupcion X0). En escala piloto se resuelve en Forma Extensiva
+      directo con PuLP/Pyomo + HiGHS; a gran escala paralela escala a Pyomo/mpi-sppy
+      (requiere MPI/mpi4py). Todas las URLs son repositorios GitHub abiertos.
+
+      '
+    inferidor:
+      model: antigravity/gemini-4-neon
+      ts: '2026-12-08T14:26:53-06:00'
+  necesidad:
+    pregunta: 'Que formulaciones matematicas y librerias abiertas en Python extienden
+      el modelo comercial/logistico [AEC-1]..[AEC-4] a una capa de proveeduria multi-escalon
+      (multiples proveedores, origenes y bodegas con MOQ, Landed Cost, lead time estocastico
+      y disrupciones en Escenario(X0)) (Frente E).
+
+      '
+    gatillo: explicito:'Acabo de caer en cuenta que omitimos una capa importante en
+      nuestro caso, la capa de proveduria... Opcion A, evitemos deuda' (Guardian,
+      2026-12-08)
+    origen_nodo: null
+  consultas:
+  - formulacion: multi-echelon supply chain network optimization multi-sourcing MOQ
+      lead time landed cost MILP python NetworkX PuLP HiGHS
+    referencias:
+    - local_id: r1
+      url: https://github.com/networkx/networkx
+      content_hash: 7674e422c7f5a6e0eb06be5c30813b4e60c9839bec8e07641157ee9b8b62f712
+      capture_ts: '2026-12-11T14:41:33'
+      fecha_fuente: capture
+      estatus: viva
+  - formulacion: multi-echelon inventory optimization MEIO stockpyl python github
+      license stochastic lead time safety stock
+    referencias:
+    - local_id: r2
+      url: https://github.com/LarrySnyder/stockpyl
+      content_hash: 0ca92dbca2e93374c165b1e2cb7f63b13c3dcde960a2341e7674ed5235ad60f1
+      capture_ts: '2026-12-11T14:41:35'
+      fecha_fuente: capture
+      estatus: viva
+  - formulacion: two-stage stochastic programming supply chain disruption multi-sourcing
+      scenarios python Pyomo mpi-sppy github license
+    referencias:
+    - local_id: r3
+      url: https://github.com/Pyomo/mpi-sppy
+      content_hash: a913f2a01a041e706bde6c4aedee2ffc17b64c3f453bad561a3e488d2665cb9a
+      capture_ts: '2026-12-11T14:41:36'
+      fecha_fuente: capture
+      estatus: viva
+  afirmaciones:
+  - txt: 'NetworkX (BSD-3-Clause) combinado con PuLP + HiGHS (MIT, [AEC-3]) modela
+      y optimiza redes multi-escalon (Proveedor/Origen -> Bodega -> Mercado) con multi-sourcing
+      continuo, variables binarias para MOQ (MOQ*y <= x <= Cap*y), conservacion de
+      flujo en bodegas y minimizacion de Landed Cost total.
+
+      '
+    tipo: decision
+    estatus: afirmado
+    survived_from: r1
+    inferida_por: i1
+  - txt: 'Stockpyl (LarrySnyder/stockpyl, MIT) provee optimizacion de inventario multi-escalon
+      (MEIO) con modelos SSM (Stochastic-Service) y GSM (Guaranteed-Service) mas simulacion
+      temporal para dimensionar inventario de seguridad bajo lead times estocasticos
+      y riesgo de desabasto aguas arriba.
+
+      '
+    tipo: claim
+    estatus: afirmado
+    survived_from: r2
+    inferida_por: i1
+  - txt: 'La Programacion Estocastica en Dos Etapas separa decisiones de proveeduria
+      Etapa 1 (Here-and-Now: contratos y multi-sourcing previos a X0) de decisiones
+      Etapa 2 (Recourse: re-ruteo, proveedores de respaldo y spot tras realizarse
+      Escenario(X0)); en piloto corre en Forma Extensiva en PuLP/Pyomo + HiGHS y escala
+      a Pyomo/mpi-sppy (Progressive Hedging) cuando el numero de escenarios crece.
+
+      '
+    tipo: decision
+    estatus: afirmado
+    survived_from: r3
+    inferida_por: i1

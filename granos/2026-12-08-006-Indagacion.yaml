@@ -1,0 +1,118 @@
+ek_chuah_aec:
+  meta:
+    schema_version: aec-1
+    session_id: 2026-12-08-006-Indagacion
+    consolidado_por: Guardian
+    project: ek-chuah
+  inscripciones:
+  - local_id: i1
+    premisa: 'Para el Caso 1 del area nueva de INDUCOP (optimizacion diaria de flotas
+      de camiones de carga a partir de informacion publica, de gobierno y aseguradoras),
+      necesitamos verificar que fuentes mexicanas sobre robo a transportista y siniestralidad
+      carretera existen en formato descargable abierto, cual es su granularidad real
+      (estatal, municipal, tramo, horario) y que limites tienen las estadisticas de
+      aseguradoras (AMIS) para no sobreprometer alcance.
+
+      '
+    busqueda:
+    - SESNSP datos abiertos incidencia delictiva municipal robo transportista CSV
+      descarga Mexico
+    - IMT SICT anuario estadistico accidentes carreteras federales datos abiertos
+      descarga tramo kilometro Mexico
+    - AMIS robo equipo pesado transporte carga reporte estadisticas datos abiertos
+      Mexico aseguradoras
+    resultados_crudos:
+    - fuente: gob.mx/sesnsp/acciones-y-programas/datos-abiertos-de-incidencia-delictiva
+      texto: Incidencia delictiva municipal ... CSV ... robo a transportista
+    - fuente: IMT / SICT (Anuario Estadistico de Colisiones en Carreteras Federales)
+      texto: entidad federativa, ruta, carretera, tramo, y por segmentos kilometricos
+        ... 500 metros
+    - fuente: centroestadisticoamis.mx / amisprensa.org
+      texto: Robo y recuperacion de vehiculos asegurados ... reportes estadisticos
+        ... equipo pesado
+    conclusion: 'Lectura de Antigravity (propuesta sujeta a confirmacion del Guardian):
+      (1) SESNSP provee la base abierta descargable mas directa para robo a transportista:
+      CSV municipal mensual (historico 2015-2025 y 2026+, con/sin violencia), pero
+      NO incluye coordenada de kilometro ni hora del dia. (2) IMT/SICT (con Guardia
+      Nacional) publica el Anuario Estadistico de Colisiones en Carreteras Federales
+      con desglose por ruta, carretera, tramo y segmentos de 500 m (en PDF y tablas
+      anexas, requiere ETL); INEGI ATUS complementa en zonas urbanas y suburbanas
+      como datos abiertos tabulares. (3) Re-falsacion clave sobre aseguradoras (AMIS):
+      AMIS NO ofrece API ni CSV abierto granular por tramo/hora por confidencialidad
+      actuarial; publica reportes agregados (tractocamiones y semirremolques >80%
+      del robo de equipo pesado, ~65-70% con violencia, concentracion en EdoMex, Puebla,
+      Veracruz, Guanajuato y Jalisco, y tasas de recuperacion). (4) Consecuencia de
+      diseno para el Caso 1: la vitrina publica (Dia 1) se construye honestamente
+      cruzando RNC + Overture + SESNSP municipal + IMT 500 m + ATUS + calibracion
+      macro AMIS; la granularidad horaria y por unidad se desbloquea cuando el cliente
+      conecta su telemetria privada en local bajo el Doble Carril [AEC-1].
+
+      '
+    inferidor:
+      model: antigravity/gemini-4-neon
+      ts: '2026-12-08T17:49:07-06:00'
+  necesidad:
+    pregunta: 'Que fuentes publicas en Mexico (gobierno y aseguradoras) existen para
+      modelar riesgo de robo y siniestralidad en autotransporte de carga (Caso 1),
+      en que formato y con que granularidad real estan disponibles.
+
+      '
+    gatillo: explicito:'Adelante con ambos puntos' + 'Consolida el nuevo grano' (Guardian,
+      2026-12-08)
+    origen_nodo: null
+  consultas:
+  - formulacion: SESNSP datos abiertos incidencia delictiva municipal robo transportista
+      CSV descarga Mexico
+    referencias:
+    - local_id: r1
+      url: https://www.gob.mx/sesnsp/acciones-y-programas/datos-abiertos-de-incidencia-delictiva
+      content_hash: 4e1546cb2d062dab3bebde9d8f969778a6b784f14c650e0e94773a248d68effd
+      capture_ts: '2026-12-11T14:41:37'
+      fecha_fuente: capture
+      estatus: viva
+  - formulacion: AMIS robo equipo pesado transporte carga reporte estadisticas datos
+      abiertos Mexico aseguradoras
+    referencias:
+    - local_id: r2
+      url: https://centroestadisticoamis.mx/
+      content_hash: 935d4cbf8af30f7f38279905dd03791965b49928357c955505ad66c91478e4af
+      capture_ts: '2026-12-11T14:41:37'
+      fecha_fuente: capture
+      estatus: viva
+    - local_id: r3
+      url: https://www.amisprensa.org/
+      content_hash: 9da70eb0cf7e1b70397ced76421329c14cce1447a639c46d4194eaa814d6134e
+      capture_ts: '2026-12-11T14:41:38'
+      fecha_fuente: capture
+      estatus: viva
+  afirmaciones:
+  - txt: 'El SESNSP publica datos abiertos descargables en CSV de incidencia delictiva
+      municipal mensual (2015-2025 y 2026+) con clasificacion explicita de robo a
+      transportista (con/sin violencia), sin granularidad de kilometro ni hora.
+
+      '
+    tipo: claim
+    estatus: afirmado
+    survived_from: r1
+    inferida_por: i1
+  - txt: 'AMIS no expone API ni CSV abierto granular por tramo/hora por confidencialidad
+      actuarial; sus reportes abiertos proveen calibracion macro de severidad, tipo
+      de unidad (tractocamiones/semirremolques >80% del equipo pesado), proporcion
+      de violencia (~65-70%), entidades criticas y recuperacion.
+
+      '
+    tipo: claim
+    estatus: afirmado
+    survived_from: r2
+    inferida_por: i1
+  - txt: 'Decision de diseno Caso 1 (Flotas): la vitrina publica abierta cruza RNC
+      + Overture + SESNSP municipal + IMT/SICT (colisiones federales por tramos de
+      500 m) + INEGI ATUS + calibracion macro AMIS; el riesgo horario y por unidad
+      se activa al integrar telemetria privada del cliente en local bajo el Doble
+      Carril [AEC-1].
+
+      '
+    tipo: decision
+    estatus: afirmado
+    survived_from: r3
+    inferida_por: i1
