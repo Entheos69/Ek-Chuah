@@ -1,0 +1,141 @@
+ek_chuah_aec:
+  meta:
+    schema_version: aec-1
+    session_id: 2026-12-13-002-Indagacion
+    consolidado_por: Guardian
+    project: ek-chuah
+  inscripciones:
+  - local_id: i1
+    premisa: 'El grano 2026-12-08-001-Indagacion (Frente A del reporte "Procesamiento
+      de Capas de Datos Correlacionados") prohibe sacar coordenadas rotadas o trasladadas
+      porque la isometria es reconstruible, pero recomienda como salida para IA externa
+      una matriz origen-destino (OD) de costos o tiempos escalada. La Revision del
+      reporte v0.5 (2026-12-11) objeta, por razonamiento y sin fuente, que una matriz
+      de distancias permite recuperar la configuracion de puntos y que despues aplica
+      el mismo ataque. Hueco: no habia fuente primaria sobre reconstruccion desde
+      distancias ni sobre ataques con pocas entradas conocidas.
+
+      '
+    busqueda:
+    - breaching Euclidean distance-preserving data perturbation using few known inputs
+      Giannella Liu Kargupta
+    - Euclidean distance matrices essential theory algorithms applications classical
+      MDS recover point configuration arXiv
+    - location inference attack from pairwise travel times or road distances reconstruct
+      locations trilateration
+    resultados_crudos:
+    - fuente: arxiv.org/abs/0911.2942 (Giannella, Liu y Kargupta, resumen)
+      texto: develop and rigorously analyze an attack that utilizes any number of
+        known original tuples
+    - fuente: ar5iv.labs.arxiv.org/html/1502.07541 (Dokmanic, Parhizkar, Ranieri y
+        Vetterli, introduccion)
+      texto: this requires no more than an eigenvalue decomposition (EVD) of a symmetric
+        matrix
+    conclusion: 'Lectura del Estratega (propuesta sujeta a ratificacion del Guardian).
+      (1) La objecion de la Revision queda sostenida para el caso euclidiano: de una
+      matriz completa de distancias euclidianas se recupera la configuracion de puntos
+      con una descomposicion en valores propios (MDS clasico); lo unico que la matriz
+      no conserva es la posicion absoluta y la orientacion, es decir, una transformacion
+      rigida con reflexion. Ese residuo es justo lo que el propio grano 2026-12-08-001-Indagacion
+      declara reconstruible con puntos ancla o map-matching. (2) Sobre la segunda
+      mitad del ataque hay fuente: Giannella, Liu y Kargupta analizan un ataque a
+      la perturbacion que preserva distancia euclidiana usando cualquier numero de
+      tuplas originales conocidas, incluso menos que dimensiones. (3) Por tanto la
+      matriz OD no es una salida segura por si misma: exponerla equivale, salvo el
+      residuo rigido, a exponer la geometria. MATICES Y LIMITES: una matriz OD de
+      costos o tiempos por red vial no es euclidiana, asi que MDS da una aproximacion
+      y no una recuperacion exacta; no capture ninguna fuente que mida cuanto se reconstruye
+      desde tiempos de viaje reales. El escalado por un factor secreto no cambia el
+      argumento por razonamiento propio (MDS recupera la forma salvo escala y una
+      sola distancia conocida la fija), sin fuente capturada. El reparo de la Revision
+      sobre el escalado afin por columna (dos pares conocidos bastan) es algebra elemental
+      y tampoco tiene fuente aqui. La tercera busqueda devolvio trabajos sobre trilateracion
+      y transformaciones que preservan distancia en servicios de proximidad (PDF de
+      unimi.it y de chalmers.se) que no capture: lectura sin ancla, fuera del AEC.
+      Lei el resumen de arXiv:0911.2942 y fragmentos de la introduccion y la seccion
+      de propiedades de arXiv:1502.07541 en su version ar5iv, no los articulos completos.
+      La referencia r2 apunta a ar5iv porque la frase citada no esta en el resumen
+      de arxiv.org/abs; no se si el actor local puede bajar ese host. Este grano no
+      altera el 2026-12-08-001-Indagacion: lo contradice en un punto y la resolucion
+      es del Guardian. CORRECCION DEL MISMO DIA, antes de ingerir: se agrega como
+      afirmacion atomica la cabeza no objetada de la compuesta 5e9e8408 (las coordenadas
+      reales no salen de local, ni rotadas ni trasladadas), re-derivada de la misma
+      roca. Los nombres Procrustes, ICA y map-matching de la compuesta no se re-afirman:
+      su fuente (Chen y Liu, Springer) no se capturo aqui.
+
+      '
+    inferidor:
+      model: estratega/claude-fable-5-2
+      ts: '2026-12-13T11:37:12-06:00'
+  necesidad:
+    pregunta: 'Puede reconstruirse la geometria de un conjunto de puntos a partir
+      de su matriz de distancias, y que ataques con pocas entradas conocidas existen
+      contra transformaciones que preservan distancia, de modo que exponer una matriz
+      origen-destino escalada equivalga a exponer coordenadas.
+
+      '
+    gatillo: explicito:'adelante con la indagación' (Guardian, 2026-12-13, sobre la
+      propuesta del Estratega de indagar Sobol con entradas dependientes y reconstruccion
+      desde matriz de distancias)
+    origen_nodo: null
+  consultas:
+  - formulacion: breaching Euclidean distance-preserving data perturbation using few
+      known inputs Giannella Liu Kargupta
+    referencias:
+    - local_id: r1
+      url: https://arxiv.org/abs/0911.2942
+      content_hash: 3dce855a3529767df38141a3c5dc44be55354a41029365e6a409c023c730e24a
+      capture_ts: '2026-12-13T13:17:34'
+      fecha_fuente: capture
+      estatus: viva
+  - formulacion: Euclidean distance matrices essential theory algorithms applications
+      classical MDS recover point configuration arXiv
+    referencias:
+    - local_id: r2
+      url: https://ar5iv.labs.arxiv.org/html/1502.07541
+      content_hash: e20d1afe1c533cb584c48b6c85427d829e6b35fc1017ffdaf962e95fc79fa3cb
+      capture_ts: '2026-12-13T13:17:35'
+      fecha_fuente: capture
+      estatus: viva
+  afirmaciones:
+  - txt: De una matriz de distancias euclidianas se recupera la configuracion original
+      de puntos con una descomposicion en valores propios de una matriz simetrica
+      (Dokmanic et al., arXiv:1502.07541).
+    tipo: claim
+    estatus: afirmado
+    survived_from: r2
+    inferida_por: i1
+  - txt: 'Lo que una matriz de distancias euclidianas no conserva es la posicion absoluta
+      y la orientacion del conjunto: las transformaciones rigidas, reflexiones incluidas,
+      no cambian las distancias (Dokmanic et al., arXiv:1502.07541).'
+    tipo: claim
+    estatus: afirmado
+    survived_from: r2
+    inferida_por: i1
+  - txt: Giannella, Liu y Kargupta (arXiv:0911.2942) desarrollan y analizan un ataque
+      contra la perturbacion que preserva distancia euclidiana que usa cualquier numero
+      de tuplas originales conocidas, incluido el caso de menos tuplas que dimensiones.
+    tipo: claim
+    estatus: afirmado
+    survived_from: r1
+    inferida_por: i1
+  - txt: 'Lectura del Estratega: una matriz origen-destino, aun escalada, no es por
+      si misma una salida segura hacia IA externa, porque permite reconstruir la geometria
+      salvo una transformacion rigida.'
+    tipo: decision
+    estatus: afirmado
+    survived_from: r2
+    inferida_por: i1
+  - txt: 'Lectura del Estratega: antes de exponer una matriz origen-destino por el
+      Carril 2 se exige una prueba local de reconstruccion como criterio de aceptacion.'
+    tipo: decision
+    estatus: afirmado
+    survived_from: r2
+    inferida_por: i1
+  - txt: 'Lectura del Estratega: las coordenadas geograficas reales no salen del entorno
+      local, ni rotadas ni trasladadas, porque la perturbacion que preserva distancia
+      es atacable con pocas tuplas originales conocidas.'
+    tipo: decision
+    estatus: afirmado
+    survived_from: r1
+    inferida_por: i1

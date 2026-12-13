@@ -1,0 +1,42 @@
+ek_chuah_aec:
+  meta:
+    schema_version: "aec-1"
+    session_id: "2026-12-13-003-Indagacion"
+    consolidado_por: "PENDIENTE"
+    project: "ek-chuah"
+
+  necesidad:
+    pregunta: >
+      Por que se reconsideran dos afirmaciones de los granos del 2026-12-08 (Frente B, brecha
+      ST - S1 de Sobol sobre capas; Frente A, matriz origen-destino escalada como salida segura)
+      a la luz de los granos 2026-12-13-001-Indagacion y 2026-12-13-002-Indagacion.
+    gatillo: "implicito-de:'Primero veamos tu punto de revisión' (Guardian, 2026-12-13, con la Tarjeta Estratega 'Como un grano SUPERA a otro (revision G-post)', cuyo handoff dice 'tu emites la revision')"
+    origen_nodo: "reconsideracion"
+
+  revisiones:
+    - target_af: "af82d6d824f63488fbf37e1d2505e77e93435385e8ab1f0c3be4652a45aaf047"
+      nuevo_estatus: "superada"
+      motivo: >
+        La afirmacion sostiene que la brecha ST - S1 de Sobol permite detectar capas con efecto
+        independiente del escenario. El grano 2026-12-13-001-Indagacion aporta fuente primaria
+        (arXiv:1707.01334, 1610.02080, 1801.03300) de que los indices de Sobol pierden
+        interpretacion con entradas dependientes, y las capas del proyecto estan correlacionadas.
+        La reemplazan las afirmaciones tipo decision de ese grano: Sobol solo para los parametros de
+        Escenario(X0) muestreados de forma independiente; capas por efectos de Shapley o
+        ablacion por grupos. Sus cabezas no objetadas (licencia MIT de SALib, indices S1 y ST, costo N*(2D+2),
+        enlace con EMA Workbench) quedan re-afirmadas como afirmaciones atomicas en ese mismo
+        grano (inscripcion i2); solo el nombre 'Samplers.SOBOL' no se verifico.
+      gatillo: "implicito-de:'Primero veamos tu punto de revisión' (Guardian, 2026-12-13, Tarjeta Estratega de revision G-post)"
+    - target_af: "5e9e8408cfebf54d6d45de08d17a879ef32993d3a4cc65c00b963d18b45c1108"
+      nuevo_estatus: "superada"
+      motivo: >
+        La afirmacion recomienda, para IA externa, exponer matrices OD/costos escaladas. El grano
+        2026-12-13-002-Indagacion aporta fuente primaria (arXiv:1502.07541) de que una matriz de
+        distancias euclidianas permite recuperar la configuracion de puntos salvo transformacion
+        rigida, y (arXiv:0911.2942) de un ataque con pocas tuplas conocidas contra la perturbacion
+        que preserva distancia. La reemplazan las afirmaciones tipo decision de ese grano: la matriz
+        OD no es salida segura por si misma y exige prueba local de reconstruccion. Su cabeza no
+        objetada (las coordenadas reales no salen de local, ni rotadas ni trasladadas) queda
+        re-afirmada como afirmacion atomica en ese mismo grano; los nombres Procrustes, ICA y
+        map-matching no se re-afirman porque su fuente no se capturo.
+      gatillo: "implicito-de:'Primero veamos tu punto de revisión' (Guardian, 2026-12-13, Tarjeta Estratega de revision G-post)"
