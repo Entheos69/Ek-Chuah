@@ -1,0 +1,305 @@
+ek_chuah_aec:
+  meta:
+    schema_version: aec-1
+    session_id: 2026-12-13-001-Indagacion
+    consolidado_por: Guardian
+    project: ek-chuah
+  inscripciones:
+  - local_id: i1
+    premisa: 'El grano 2026-12-08-002-Indagacion (Frente B del reporte "Procesamiento
+      de Capas de Datos Correlacionados") afirma que la brecha ST - S1 de Sobol permite
+      detectar capas con efecto independiente de Escenario(X0). La Revision del reporte
+      v0.5 (2026-12-11) objeta, por razonamiento y sin fuente, que Sobol supone entradas
+      independientes y que las capas del proyecto estan correlacionadas por definicion.
+      Hueco: no habia fuente primaria que sostuviera o refutara la objecion, ni alternativa
+      documentada para entradas dependientes; el mismo reparo alcanza a la estabilidad
+      de mean(|SHAP|) entre escenarios.
+
+      '
+    busqueda:
+    - Shapley effects sensitivity analysis dependent inputs Sobol indices arXiv
+    - Kucherenko Tarantola Annoni estimation of global sensitivity indices for models
+      with dependent variables
+    - SALib Sobol analysis assumes independent inputs correlated parameters documentation
+    - SHAP TreeExplainer feature_perturbation interventional tree_path_dependent correlated
+      features documentation
+    - Python library Shapley effects global sensitivity analysis dependent inputs
+      OpenTURNS SALib
+    resultados_crudos:
+    - fuente: arxiv.org/abs/1707.01334 (Iooss y Prieur, resumen)
+      texto: present a difficult interpretation in the presence of statistical dependence
+        between inputs
+    - fuente: arxiv.org/abs/1610.02080 (Owen y Prieur, resumen)
+      texto: can run into conceptual and computational problems when the input variables
+        are dependent
+    - fuente: arxiv.org/abs/1801.03300 (Benoumechiara y Elie-Dit-Cosaque, resumen)
+      texto: present good properties in the presence of dependencies
+    - fuente: arxiv.org/abs/1303.4372 (Chastaing, Gamboa y Prieur, resumen)
+      texto: definition of generalized sensitivity indices able to quantify the uncertainty
+        of Y
+    - fuente: shap.readthedocs.io, shap.TreeExplainer (parametro feature_perturbation)
+      texto: we need to decide how to handle correlated (or otherwise dependent) input
+        features
+    - fuente: raw.githubusercontent.com/SALib/SALib README.rst (Included methods)
+      texto: Shapley Effects (`Goda 2021
+    conclusion: 'Lectura del Estratega (propuesta sujeta a ratificacion del Guardian).
+      (1) La objecion de la Revision queda sostenida por fuente primaria: tres trabajos
+      independientes dicen que los indices de Sobol, por descansar en la descomposicion
+      funcional de varianza, pierden interpretacion clara cuando las entradas son
+      estadisticamente dependientes. Por tanto la afirmacion del grano 2026-12-08-002-Indagacion
+      sobre la brecha ST - S1 vale para los parametros de Escenario(X0) si se muestrean
+      de forma independiente, pero no para clasificar capas de datos correlacionadas,
+      y los umbrales de palanca estructural del reporte v0.5 (S1 >= 0.10, ST - S1
+      <= 0.05) quedan sin sustento para ese uso. (2) La alternativa documentada son
+      los efectos de Shapley, que reparten entre las entradas la contribucion mutua
+      debida a correlacion e interaccion; existe ademas una linea de indices de Sobol
+      generalizados para variables dependientes. (3) El mismo problema alcanza a SHAP:
+      la documentacion de TreeExplainer obliga a elegir como tratar features correlacionadas
+      (interventional o tree_path_dependent), asi que el coeficiente de variacion
+      de mean(|SHAP|) depende de un modo que el reporte no declara. (4) SALib lista
+      "Shapley Effects (Goda 2021)" entre sus metodos. LIMITES DE ESTA LECTURA: lei
+      resumenes de arXiv y dos paginas de documentacion, no los articulos completos.
+      No verifique si la implementacion de Shapley de SALib admite entradas dependientes
+      ni desde que version existe. No capture la fuente de Kucherenko, Tarantola y
+      Annoni (2012) ni la de Song, Nelson y Staum (2016): quedan fuera de este grano.
+      PyPI devolvio un reto anti-bot al navegador y no se uso como ancla; la libreria
+      "shapley-effects" (CEMRACS17) se vio solo en un resultado de busqueda y queda
+      como lectura sin ancla. Este grano no altera el 2026-12-08-002-Indagacion: lo
+      contradice en un punto y la resolucion es del Guardian.
+
+      '
+    inferidor:
+      model: estratega/claude-fable-5-2
+      ts: '2026-12-13T11:37:12-06:00'
+  - local_id: i2
+    premisa: 'La afirmacion af82d6d8 del grano 2026-12-08-002-Indagacion es compuesta:
+      junto a la parte objetada (la brecha ST - S1 detecta capas independientes) lleva
+      cabezas atomicas no objetadas sobre SALib (licencia, que indices calcula, costo
+      de muestreo) y su enlace con EMA Workbench. Si la compuesta se supera sin re-afirmarlas,
+      el lector deja de servirlas. Hueco: re-leer cada cabeza en su fuente para inscribirla
+      por separado.
+
+      '
+    busqueda:
+    - EMA workbench Samplers.SOBOL SALib sobol sampler documentation
+    resultados_crudos:
+    - fuente: github.com/SALib/SALib (pagina del repositorio)
+      texto: MIT license
+    - fuente: salib.readthedocs.io, SALib.sample (muestreo Saltelli/Sobol)
+      texto: If calc_second_order is True, the resulting matrix has N * (2D + 2) rows
+    - fuente: salib.readthedocs.io, SALib.analyze.sobol.analyze
+      texto: Returns a dictionary with keys ‘S1’, ‘S1_conf’, ‘ST’, and ‘ST_conf’
+    - fuente: emaworkbench.readthedocs.io, salib_samplers
+      texto: Sampler generating a Sobol design using SALib.
+    conclusion: 'Lectura del Estratega. Las cuatro cabezas no objetadas de af82d6d8
+      se sostienen en fuente viva y se inscriben como afirmaciones atomicas: SALib
+      es MIT; su analisis de Sobol devuelve S1 y ST; el muestreo con segundo orden
+      produce N * (2D + 2) filas (y N * (D + 2) sin segundo orden, matiz que la compuesta
+      no traia); EMA Workbench tiene un SobolSampler que genera el diseno con SALib.
+      LIMITES: la compuesta nombraba ''Samplers.SOBOL''; la pagina leida documenta
+      la clase SobolSampler y no verifique ese nombre de enumeracion. La pagina de
+      GitHub se abrio directo desde el pin del grano del 12-08, no desde la busqueda.
+      Nada de esto rehabilita la parte objetada.
+
+      '
+    inferidor:
+      model: estratega/claude-fable-5-2
+      ts: '2026-12-13T12:36:21-06:00'
+  necesidad:
+    pregunta: 'Conservan su interpretacion los indices de Sobol (S1, ST) y la estabilidad
+      de SHAP cuando las entradas del modelo son capas de datos correlacionadas, y
+      que alternativa documentada existe para medir la importancia de entradas dependientes.
+
+      '
+    gatillo: explicito:'adelante con la indagación' (Guardian, 2026-12-13, sobre la
+      propuesta del Estratega de indagar Sobol con entradas dependientes y reconstruccion
+      desde matriz de distancias)
+    origen_nodo: null
+  consultas:
+  - formulacion: Shapley effects sensitivity analysis dependent inputs Sobol indices
+      arXiv
+    referencias:
+    - local_id: r1
+      url: https://arxiv.org/abs/1707.01334
+      content_hash: 21c89962e2867913814f9e203addc20a573fcd9a8bfccc036bc15c54ecefa649
+      capture_ts: '2026-12-13T13:17:25'
+      fecha_fuente: capture
+      estatus: viva
+    - local_id: r2
+      url: https://arxiv.org/abs/1610.02080
+      content_hash: 7d1d38bc728f99d8e839c1280ec514a68ab4f2a83bfb6cd509ee20809d9a2ccd
+      capture_ts: '2026-12-13T13:17:26'
+      fecha_fuente: capture
+      estatus: viva
+    - local_id: r3
+      url: https://arxiv.org/abs/1801.03300
+      content_hash: 3cddba36535db1b0bad9ce3c2fb3e701ba5522e87d1adc1032e067b6905dd756
+      capture_ts: '2026-12-13T13:17:27'
+      fecha_fuente: capture
+      estatus: viva
+  - formulacion: Kucherenko Tarantola Annoni estimation of global sensitivity indices
+      for models with dependent variables
+    referencias:
+    - local_id: r4
+      url: https://arxiv.org/abs/1303.4372
+      content_hash: 04960ba4d3f5e27eeb5dc1865c3a0d23a00652ef5c352ed0c5d143da419c2b04
+      capture_ts: '2026-12-13T13:17:27'
+      fecha_fuente: capture
+      estatus: viva
+  - formulacion: SHAP TreeExplainer feature_perturbation interventional tree_path_dependent
+      correlated features documentation
+    referencias:
+    - local_id: r5
+      url: https://shap.readthedocs.io/en/stable/generated/shap.TreeExplainer.html
+      content_hash: a818f8c2ee52634e250e42f86132e7b460da2e677d38cae7048584e6fcee5501
+      capture_ts: '2026-12-13T13:17:27'
+      fecha_fuente: capture
+      estatus: viva
+  - formulacion: Python library Shapley effects global sensitivity analysis dependent
+      inputs OpenTURNS SALib
+    referencias:
+    - local_id: r6
+      url: https://raw.githubusercontent.com/SALib/SALib/main/README.rst
+      content_hash: cccf147e49049de025703105c528ffd1d13864f87e722dec0eacafbefbbd4f9e
+      capture_ts: '2026-12-13T13:17:28'
+      fecha_fuente: capture
+      estatus: viva
+  - formulacion: EMA workbench Samplers.SOBOL SALib sobol sampler documentation
+    referencias:
+    - local_id: r7
+      url: https://github.com/SALib/SALib
+      content_hash: 80a736e85a801e10cc51ffb362314350c1d0e378585aeb500f0e3310f96fcb09
+      capture_ts: '2026-12-13T13:17:29'
+      fecha_fuente: capture
+      estatus: viva
+    - local_id: r8
+      url: https://salib.readthedocs.io/en/main/api/SALib.sample.html
+      content_hash: 2cf2dbb367791be45a01decc77e1a7b4166e46b300aca9e064ce62a5db7235b1
+      capture_ts: '2026-12-13T13:17:29'
+      fecha_fuente: capture
+      estatus: viva
+    - local_id: r9
+      url: https://salib.readthedocs.io/en/main/api/SALib.analyze.html
+      content_hash: 3b7a4624530f2a1f5322041206a74e1e1d4e30fea2e5d0216c99c0d6b6189ee9
+      capture_ts: '2026-12-13T13:17:29'
+      fecha_fuente: capture
+      estatus: viva
+    - local_id: r10
+      url: https://emaworkbench.readthedocs.io/en/latest/ema_documentation/em_framework/salib_samplers.html
+      content_hash: c99da0fa151a79c3e1b6f37f390891ca7445d39c4019c0b62cec1cf4d8852273
+      capture_ts: '2026-12-13T13:17:29'
+      fecha_fuente: capture
+      estatus: viva
+  afirmaciones:
+  - txt: Los indices de Sobol, basados en la descomposicion funcional de varianza,
+      son de interpretacion dificil cuando las entradas tienen dependencia estadistica
+      (Iooss y Prieur, arXiv:1707.01334).
+    tipo: claim
+    estatus: afirmado
+    survived_from: r1
+    inferida_por: i1
+  - txt: Los efectos de Shapley reparten entre cada entrada la contribucion mutua,
+      debida a correlacion e interaccion, de un grupo de entradas (Iooss y Prieur,
+      arXiv:1707.01334).
+    tipo: claim
+    estatus: afirmado
+    survived_from: r1
+    inferida_por: i1
+  - txt: Owen y Prieur (arXiv:1610.02080) sostienen que las alternativas basadas en
+      la descomposicion ANOVA pueden tener problemas conceptuales y de computo cuando
+      las entradas son dependientes.
+    tipo: claim
+    estatus: afirmado
+    survived_from: r2
+    inferida_por: i1
+  - txt: Owen y Prieur (arXiv:1610.02080) sostienen que el valor de Shapley elimina
+      los problemas conceptuales de medir la importancia de entradas dependientes.
+    tipo: claim
+    estatus: afirmado
+    survived_from: r2
+    inferida_por: i1
+  - txt: Los valores de Shapley conectados al analisis de sensibilidad global se reportan
+      con buenas propiedades en presencia de dependencias (arXiv:1801.03300).
+    tipo: claim
+    estatus: afirmado
+    survived_from: r3
+    inferida_por: i1
+  - txt: Los metodos disponibles para estimar efectos de Shapley requieren un gran
+      numero de evaluaciones del modelo (arXiv:1801.03300).
+    tipo: claim
+    estatus: afirmado
+    survived_from: r3
+    inferida_por: i1
+  - txt: Existe una definicion de indices de sensibilidad de Sobol generalizados para
+      entradas dependientes, a partir de una descomposicion funcional jerarquicamente
+      ortogonal (Chastaing, Gamboa y Prieur, arXiv:1303.4372).
+    tipo: claim
+    estatus: afirmado
+    survived_from: r4
+    inferida_por: i1
+  - txt: shap.TreeExplainer expone el parametro feature_perturbation (interventional,
+      tree_path_dependent o auto) para decidir como tratar features correlacionadas.
+    tipo: claim
+    estatus: afirmado
+    survived_from: r5
+    inferida_por: i1
+  - txt: 'Lectura del Estratega: una metrica de estabilidad basada en mean(|SHAP|)
+      debe declarar el modo feature_perturbation usado, porque su valor depende de
+      el.'
+    tipo: decision
+    estatus: afirmado
+    survived_from: r5
+    inferida_por: i1
+  - txt: El README de SALib lista 'Shapley Effects (Goda 2021)' entre los metodos
+      incluidos.
+    tipo: claim
+    estatus: afirmado
+    survived_from: r6
+    inferida_por: i1
+  - txt: 'Lectura del Estratega: la brecha ST - S1 de Sobol no debe usarse para clasificar
+      capas de datos correlacionadas.'
+    tipo: decision
+    estatus: afirmado
+    survived_from: r1
+    inferida_por: i1
+  - txt: 'Lectura del Estratega: el analisis de Sobol se restringe a los parametros
+      de Escenario(X0) muestreados de forma independiente.'
+    tipo: decision
+    estatus: afirmado
+    survived_from: r1
+    inferida_por: i1
+  - txt: 'Lectura del Estratega: la importancia de capas de datos correlacionadas
+      se mide con efectos de Shapley o con ablacion por grupos de capas.'
+    tipo: decision
+    estatus: afirmado
+    survived_from: r1
+    inferida_por: i1
+  - txt: SALib se distribuye bajo licencia MIT.
+    tipo: claim
+    estatus: afirmado
+    survived_from: r7
+    inferida_por: i2
+  - txt: El analisis de Sobol de SALib (SALib.analyze.sobol.analyze) devuelve los
+      indices de primer orden S1 y totales ST con sus intervalos de confianza.
+    tipo: claim
+    estatus: afirmado
+    survived_from: r9
+    inferida_por: i2
+  - txt: El muestreo de Saltelli/Sobol de SALib genera N * (2D + 2) filas cuando se
+      calculan efectos de segundo orden, con D parametros.
+    tipo: claim
+    estatus: afirmado
+    survived_from: r8
+    inferida_por: i2
+  - txt: El muestreo de Saltelli/Sobol de SALib genera N * (D + 2) filas cuando no
+      se calculan efectos de segundo orden, con D parametros.
+    tipo: claim
+    estatus: afirmado
+    survived_from: r8
+    inferida_por: i2
+  - txt: EMA Workbench incluye un SobolSampler (em_framework.salib_samplers) que genera
+      un diseno de Sobol usando SALib.
+    tipo: claim
+    estatus: afirmado
+    survived_from: r10
+    inferida_por: i2
