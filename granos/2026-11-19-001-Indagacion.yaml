@@ -1,0 +1,102 @@
+ek_chuah_aec:
+  meta:
+    schema_version: aec-1
+    session_id: 2026-11-19-001-Indagacion
+    consolidado_por: Guardian
+    project: ek-chuah
+  inscripciones:
+  - local_id: i1
+    premisa: 'El microcontrolador del modulo de puerta sustituto ya esta elegido (RL78/F13,
+      R5F10BGECLFB#15, 48-LQFP). El AEC solo tenia el nivel de familia. Para autorar
+      el simbolo de KiCad y asignar pines hacia falta el patillaje del encapsulado
+      de 48 pines: que numero de pin lleva cada puerto, la alimentacion, REGC, RESET,
+      TOOL0 y las entradas analogicas.
+
+      '
+    busqueda:
+    - RL78/F13, F14 datasheet R01DS0460EJ 48-pin LFQFP pin configuration R5F10BGx
+    resultados_crudos:
+    - fuente: renesas.com (R01DS0460EJ0240 Rev. 2.40, seccion 1.5.7, pagina 37 de
+        230)
+      texto: Figure 1-29. RL78/F13 Pin Configuration for 48-pin Products
+    conclusion: 'Lectura de la Figura 1-29: los pines 1 a 12 van abajo, 13 a 24 a
+      la derecha, 25 a 36 arriba y 37 a 48 a la izquierda. P40/TOOL0 es el pin 3,
+      RESET el 4, REGC el 10, VSS el 11 y VDD el 12; no hay pines de alimentacion
+      analogica separados. Las entradas analogicas ANI0 a ANI12 ocupan los pines 35
+      a 47 (ANI0 y ANI1 comparten pin con AVREFP y AVREFM), ANI24 el 48 y ANI25 el
+      1: quince canales. X1 y X2 son los pines 9 y 8; XT1 y XT2, el 6 y el 5. La figura
+      es comun a los productos con CAN y LIN (R5F10BG) y a los de solo LIN (R5F10AG);
+      las funciones sombreadas no existen en estos ultimos. La lectura es visual,
+      sobre la pagina renderizada en el navegador del Guardian, y coincide con la
+      Tabla 4.3 de la nota de aplicacion R01AN2532EJ0101 (lectura sin ancla). La tabla
+      completa de 48 pines quedo en la respuesta a la SOL de CodeTaller, no aqui.
+
+      '
+    inferidor:
+      model: estratega/claude-fable-5-2
+      ts: '2026-11-19T17:48:00-06:00'
+  - local_id: i2
+    premisa: 'Para dibujar la huella del microcontrolador en la placa del modulo sustituto,
+      que se soldara a mano en el prototipo, hacia falta la geometria del encapsulado
+      48-LFQFP.
+
+      '
+    busqueda:
+    - RL78/F13, F14 datasheet R01DS0460EJ 48-pin LFQFP pin configuration R5F10BGx
+    resultados_crudos:
+    - fuente: renesas.com (R01DS0460EJ0240 Rev. 2.40, seccion 6.4.1, pagina 225 de
+        230)
+      texto: Each lead centerline is located within 0.08 mm of
+    conclusion: 'Lectura del dibujo de la seccion 6.4.1: encapsulado P-LFQFP48-7x7-0.50,
+      codigo Renesas PLQP0048KF-A, masa tipica de 0.16 g. Cuerpo de 7.00 x 7.00 mm
+      (+/- 0.20), 9.00 x 9.00 mm entre puntas de terminales (+/- 0.20), altura maxima
+      de 1.60 mm, paso de 0.50 mm, ancho de terminal de 0.22 mm (+/- 0.05), longitud
+      de apoyo de 0.60 mm (+/- 0.15), doce terminales por lado. La hoja no trae patron
+      de soldadura recomendado en esa seccion. Lectura visual sobre la pagina renderizada
+      en el navegador del Guardian.
+
+      '
+    inferidor:
+      model: estratega/claude-fable-5-2
+      ts: '2026-11-19T17:50:00-06:00'
+  necesidad:
+    pregunta: 'Cual es el patillaje y la geometria del encapsulado 48-LFQFP del RL78/F13
+      (R5F10BGECLFB#15), para autorar su simbolo y su huella en KiCad en el modulo
+      de puerta sustituto.
+
+      '
+    gatillo: explicito:'tienes tarea' (Guardian, 2026-11-19, al rutear la SOL de CodeTaller
+      'Patillaje del 48-LQFP R5F10BGECLFB#15 (RL78/F13) para autorar su simbolo KiCad')
+      y 'usa el navegador ya esta habilitado y creo que también se requiere la geometría
+      del chip'
+    origen_nodo: null
+  consultas:
+  - formulacion: RL78/F13, F14 datasheet R01DS0460EJ 48-pin LFQFP pin configuration
+      R5F10BGx
+    referencias:
+    - local_id: r1
+      url: https://www.renesas.com/en/document/dst/rl78f13-f14-datasheet
+      content_hash: a13e7969b20d08def929531cb2ae0de086a6332b73fc8b463c56e114ebdc7c83
+      capture_ts: '2026-11-21T12:12:14'
+      fecha_fuente: capture
+      estatus: viva
+  afirmaciones:
+  - txt: En el RL78/F13 de 48 pines (R01DS0460EJ0240 Rev. 2.40, Figura 1-29), P40/TOOL0
+      es el pin 3, RESET el pin 4, REGC el pin 10, VSS el pin 11 y VDD el pin 12.
+    tipo: claim
+    estatus: afirmado
+    survived_from: r1
+    inferida_por: i1
+  - txt: En el RL78/F13 de 48 pines, las entradas analogicas ANI0 a ANI12 ocupan los
+      pines 35 a 47, ANI24 el pin 48 y ANI25 el pin 1.
+    tipo: claim
+    estatus: afirmado
+    survived_from: r1
+    inferida_por: i1
+  - txt: 'El 48-LFQFP del RL78/F13 es el encapsulado PLQP0048KF-A (P-LFQFP48-7x7-0.50):
+      cuerpo de 7.00 x 7.00 mm, 9.00 x 9.00 mm entre puntas de terminales, paso de
+      0.50 mm y ancho de terminal de 0.22 mm.'
+    tipo: claim
+    estatus: afirmado
+    survived_from: r1
+    inferida_por: i2

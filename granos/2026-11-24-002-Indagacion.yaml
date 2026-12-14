@@ -1,0 +1,149 @@
+ek_chuah_aec:
+  meta:
+    schema_version: aec-1
+    session_id: 2026-11-24-002-Indagacion
+    consolidado_por: Guardian
+    project: ek-chuah
+  inscripciones:
+  - local_id: i1
+    premisa: 'El grano 2026-11-24-001-Indagacion cubrio el camino vectorial del Nivel
+      2 del interprete de planos y dejo el camino imagen/ML como lectura sin ancla
+      por falta de navegador. La SOL de CodeTaller (2026-11-24T16:34-06:00) lista
+      SINA con dos identificadores de arXiv y metricas distintas, Netlistify y un
+      articulo de Advances in Radio Science, y pide verificar cual es cual antes de
+      fijar. Hueco: que hay, con fuente capturada, para esquematicos que solo existen
+      como imagen, escaneo o dibujo a mano.
+
+      '
+    busqueda:
+    - https://arxiv.org/abs/2601.22114
+    - https://arxiv.org/abs/2607.01609
+    - https://arxiv.org/html/2601.22114
+    - https://ars.copernicus.org/articles/22/61/2024/
+    - Netlistify schematic image to netlist arXiv
+    resultados_crudos:
+    - fuente: arxiv.org/abs/2601.22114 (resumen)
+      texto: SINA achieves 96.47% overall netlist-generation accuracy
+    - fuente: arxiv.org/abs/2607.01609 (resumen)
+      texto: SINA handles both IC- and PCB-level schematics
+    - fuente: arxiv.org/html/2601.22114 (cuerpo del articulo)
+      texto: The benchmark includes a mix of computer-generated, scanned, and hand-drawn
+        schematics
+    - fuente: ars.copernicus.org/articles/22/61/2024/ (resumen)
+      texto: The training data is provided by Microchip
+    conclusion: 'Lectura del Estratega. (1) Los dos identificadores de arXiv de SINA
+      son dos articulos del mismo grupo: el del 2026-01-29 (cinco autores, 96.47 %)
+      y una version ampliada del 2026-07-02 (siete autores, 96.67 %) que agrega esquemas
+      de placa, deteccion de cruces de hilos y validacion por isomorfismo de grafos.
+      La SOL acertaba en que hay dibujo a mano en la evaluacion; mi duda previa era
+      infundada. (2) Cautela con la cifra: en el cuerpo del primer articulo 96.47
+      % aparece tambien como F1 del detector de componentes, la misma cifra que el
+      resumen da como exactitud global; solo lei fragmentos, asi que lo dejo como
+      punto a revisar y no como error. (3) SINA se declara de codigo abierto, pero
+      en el HTML del primer articulo no encontre enlace a su repositorio (los unicos
+      de GitHub son EasyOCR y utilerias de arXiv); donde vive el codigo y con que
+      licencia es known-unknown. Ademas usa GPT-4o en un paso de verificacion, o sea
+      que depende de un modelo cerrado y de pago. (4) El articulo de Advances in Radio
+      Science es "From Schematics to Netlists": descompone el problema en componentes,
+      lineas y uniones, y texto, con datos de Microchip; describe estado de avance,
+      no una herramienta. La SOL lo llamaba marco de convertidores de potencia y el
+      resumen no dice eso. (5) Para el Taller: el camino imagen/ML existe y avanza,
+      pero es academico; no hay nada que instalar y componer hoy. Si llega un plano
+      escaneado o a mano, lo realista sigue siendo redibujar en KiCad, y el OCR de
+      SchematicNetlist (grano 001) es el unico apoyo instalable visto. LECTURA SIN
+      ANCLA: Netlistify (MLCAD 2025) tiene copia publica en research.nvidia.com/labs/electronic-design-automation/papers/netlistify_mlcad25.pdf
+      y se dirige a esquemas analogicos y de senal mixta; no lo capture (PDF) y no
+      sostiene afirmaciones. El dato "100 diagramas a mano / 350 componentes" de la
+      SOL queda sin verificar. Riesgo aceptado: no comprobe que el descargador local
+      pueda bajar arxiv.org ni ars.copernicus.org; las capturas de r2, r3 y r4 son
+      fragmentos, no la pagina entera.
+
+      '
+    inferidor:
+      model: estratega/claude-fable-5-2
+      ts: '2026-11-24T17:51:21-06:00'
+  necesidad:
+    pregunta: 'Que metodos publicados convierten la imagen de un esquematico (raster,
+      escaneo o dibujo a mano) en netlist, que exactitud declaran y sobre que tipo
+      de dibujos, y si alguno es una herramienta utilizable por el Taller o solo trabajo
+      academico.
+
+      '
+    gatillo: explicito:'Vuelve a intentarlo con el navegador' (Guardian, 2026-11-24,
+      tras la entrega del grano 2026-11-24-001-Indagacion que dejo el camino imagen/ML
+      sin capturar; SOL de CodeTaller sobre el interprete de planos Nivel 2)
+    origen_nodo: null
+  consultas:
+  - formulacion: https://arxiv.org/abs/2601.22114
+    referencias:
+    - local_id: r1
+      url: https://arxiv.org/abs/2601.22114
+      content_hash: 96dc9232d05e28d73f3cb30f74a01fb869f33bccddb61d00e8e3d34a7b8fd9f1
+      capture_ts: '2026-11-24T18:29:05'
+      fecha_fuente: capture
+      estatus: viva
+  - formulacion: https://arxiv.org/abs/2607.01609
+    referencias:
+    - local_id: r2
+      url: https://arxiv.org/abs/2607.01609
+      content_hash: 5a8a9e30f3325397cb15ac8f008f264f1fcfcb0acc9c04517e5e49d0134a845b
+      capture_ts: '2026-11-24T18:29:06'
+      fecha_fuente: capture
+      estatus: viva
+  - formulacion: https://arxiv.org/html/2601.22114
+    referencias:
+    - local_id: r4
+      url: https://arxiv.org/html/2601.22114
+      content_hash: 1a462f5e544e27816e7e8f14033ee6e2065d2a0e97b9227dda034354d23f9813
+      capture_ts: '2026-11-24T18:29:06'
+      fecha_fuente: capture
+      estatus: viva
+  - formulacion: https://ars.copernicus.org/articles/22/61/2024/
+    referencias:
+    - local_id: r3
+      url: https://ars.copernicus.org/articles/22/61/2024/
+      content_hash: 14069fd69d1512c6154527a91077d257e074ba218c5a427076ab328a7446211f
+      capture_ts: '2026-11-24T18:29:07'
+      fecha_fuente: capture
+      estatus: viva
+  afirmaciones:
+  - txt: SINA (arXiv 2601.22114, enviado el 2026-01-29) convierte imagenes de esquematicos
+      en netlist combinando deteccion de componentes por aprendizaje profundo, etiquetado
+      de componentes conexos para la conectividad, OCR para designadores y un modelo
+      de vision-lenguaje para asignarlos; sus autores reportan 96.47 % de exactitud
+      global y lo declaran de codigo abierto.
+    tipo: claim
+    estatus: afirmado
+    survived_from: r1
+    inferida_por: i1
+  - txt: Una version ampliada de SINA (arXiv 2607.01609, enviada el 2026-07-02) cubre
+      esquemas de circuito integrado y de placa, agrega deteccion de cruces de hilos,
+      valida los netlist por isomorfismo de grafos y reporta 96.67 % de exactitud
+      global.
+    tipo: claim
+    estatus: afirmado
+    survived_from: r2
+    inferida_por: i1
+  - txt: El banco de prueba del primer articulo de SINA mezcla esquematicos generados
+      por computadora, escaneados y dibujados a mano, y el sistema incluye un paso
+      de verificacion con GPT-4o.
+    tipo: claim
+    estatus: afirmado
+    survived_from: r4
+    inferida_por: i1
+  - txt: El articulo 'From Schematics to Netlists - Electrical Circuit Analysis Using
+      Deep-Learning Methods' (Advances in Radio Science 22, 2024) divide el problema
+      en deteccion de componentes, de lineas y uniones, y de texto, con aprendizaje
+      profundo en cada parte y datos de entrenamiento de Microchip.
+    tipo: claim
+    estatus: afirmado
+    survived_from: r3
+    inferida_por: i1
+  - txt: 'Lectura del Estratega: al 2026-11-24 el camino imagen/ML de esquematico
+      a netlist es trabajo academico sin herramienta instalable verificada; SINA depende
+      de un modelo cerrado y no se ubico su repositorio, por lo que el Taller no debe
+      planear una composicion sobre el.'
+    tipo: decision
+    estatus: afirmado
+    survived_from: r4
+    inferida_por: i1
