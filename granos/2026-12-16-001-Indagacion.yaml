@@ -1,0 +1,139 @@
+ek_chuah_aec:
+  meta:
+    schema_version: aec-1
+    session_id: 2026-12-16-001-Indagacion
+    consolidado_por: Guardian
+    project: ek-chuah
+  inscripciones:
+  - local_id: i1
+    premisa: 'El area Diseno de software de INDUCOP tiene una segunda clase de desarrollo,
+      de frontera: teorias y herramientas con meses de publicadas, sin convenciones
+      ni garantias, parecida a la ciencia basica. El Guardian pide fomentarla y a
+      la vez volverla comercialmente viable. Hueco: como venden analitica avanzada
+      o investigacion aplicada a empresas medianas quienes no pueden prometer el resultado,
+      y que dice la evidencia no vendedora sobre por que fracasan esos proyectos.
+
+      '
+    busqueda:
+    - Fraunhofer contract research SMEs model feasibility study pilot project how
+      cooperation works
+    - RAND root causes of failure artificial intelligence projects report
+    - paid discovery phase fixed price pilot data science consulting pricing model
+      mid-size companies
+    - risk sharing pricing applied research analytics pilot "success fee" OR "co-investment"
+      SME innovation voucher feasibility study model
+    resultados_crudos:
+    - fuente: emft.fraunhofer.de
+      texto: A common approach is to commission a feasibility study for a specific
+        problem
+    - fuente: rand.org
+      texto: industry stakeholders often misunderstand—or miscommunicate—what problem
+        needs to be solved using AI
+    - fuente: orbilontech.com
+      texto: a short paid discovery or pilot at a fixed price
+    conclusion: 'Lectura del Estratega, propuesta sin sancion del Guardian. Las tres
+      fuentes convergen en una misma figura: lo que no se puede prometer se vende
+      por escalones, y el primero cobra la averiguacion, no el resultado. Un instituto
+      de investigacion aplicada (Fraunhofer EMFT) empieza por un estudio de factibilidad
+      encargado y solo despues pasa a prototipo bajo contrato. Un proveedor de desarrollo
+      de IA (Orbilon, entrada de blog fechada 2026-10-07; es vendedor y su texto es
+      promocional) describe el mismo orden con tres formas de cobro: piloto corto
+      a precio fijo, construccion por tiempo con tope, precio fijo para lo estable;
+      y pide que el contrato fije criterios medibles y una salida donde el cliente
+      conserva lo hallado. RAND, que no vende, pone como primera causa de fracaso
+      entender mal el problema, lo que da sentido a pagar un diagnostico antes de
+      construir. Para INDUCOP la lectura es: diagnostico de precio fijo, piloto acotado
+      a una sola cosa, construccion con tope. Limites: no se hallo ejemplo leido de
+      coinversion privada entre proveedor y empresa mediana; la cuarta busqueda solo
+      trajo esquemas publicos de vales y no aporta referencia a este grano. La asignacion
+      de cada URL a su consulta se hizo de memoria: los resultados de busqueda de
+      la tarde ya no estaban a la vista al emitir. Las tres paginas sirven el texto
+      citado en su HTML de origen (comprobado en navegador el 2026-12-16), no dependen
+      de render en cliente. La pagina de Orbilon es de un blog comercial: ventana
+      de link-rot aceptada.
+
+      '
+    inferidor:
+      model: estratega/claude-fable-5-2
+      ts: '2026-12-16T20:47:00-06:00'
+  necesidad:
+    pregunta: 'Como se comercializa trabajo de frontera (analitica avanzada, investigacion
+      aplicada) a empresas medianas sin prometer resultado, y que figuras de cobro
+      usan quienes lo hacen.
+
+      '
+    gatillo: explicito:'emite ambos granos' (Guardian, 2026-12-16, tras la respuesta
+      del Estratega a la SOL del Bibliotecario sobre oferta de mercado y diferenciacion
+      de Diseno de software)
+    origen_nodo: null
+  consultas:
+  - formulacion: Fraunhofer contract research SMEs model feasibility study pilot project
+      how cooperation works
+    referencias:
+    - local_id: r1
+      url: https://www.emft.fraunhofer.de/en/about-fraunhofer-emft/technology-transfer.html
+      content_hash: 4d22924a70140687fe832d2fdc99f19d9a9b11b6b7265a778ce9b55316b3e0c2
+      capture_ts: '2026-12-25T18:29:45'
+      fecha_fuente: capture
+      estatus: viva
+  - formulacion: RAND root causes of failure artificial intelligence projects report
+    referencias:
+    - local_id: r2
+      url: https://www.rand.org/pubs/research_reports/RRA2680-1.html
+      content_hash: de9dc03928cca4b50277eab630bf972dd305c18ef5bd0a0a8cd32a9f40ede126
+      capture_ts: '2026-12-25T18:29:46'
+      fecha_fuente: capture
+      estatus: viva
+  - formulacion: paid discovery phase fixed price pilot data science consulting pricing
+      model mid-size companies
+    referencias:
+    - local_id: r3
+      url: https://orbilontech.com/fixed-price-vs-time-and-materials-ai/
+      content_hash: e0d97e17eb46ebc42d342e280f11a16dcebd822582f14415399c11c210b5c3ee
+      capture_ts: '2026-12-25T18:29:46'
+      fecha_fuente: capture
+      estatus: viva
+  afirmaciones:
+  - txt: Fraunhofer EMFT describe como via comun con clientes industriales encargar
+      un estudio de factibilidad sobre un problema concreto, que identifica soluciones
+      posibles y estima esfuerzo, plazo y costo.
+    tipo: claim
+    estatus: afirmado
+    survived_from: r1
+    inferida_por: i1
+  - txt: En Fraunhofer EMFT, tras un estudio de factibilidad prometedor la solucion
+      se implementa y se crea un prototipo dentro de un contrato industrial; el cliente
+      lleva despues ese prototipo a madurez de mercado.
+    tipo: claim
+    estatus: afirmado
+    survived_from: r1
+    inferida_por: i1
+  - txt: El informe RAND RR-A2680-1 (publicado 2024-08-13, 65 entrevistas a cientificos
+      de datos e ingenieros) pone como primera causa de fracaso de los proyectos de
+      IA que se entiende o se comunica mal que problema hay que resolver.
+    tipo: claim
+    estatus: afirmado
+    survived_from: r2
+    inferida_por: i1
+  - txt: El informe RAND RR-A2680-1 presenta la cifra de que mas de 80 por ciento
+      de los proyectos de IA fracasa como 'algunas estimaciones', no como medicion
+      propia.
+    tipo: claim
+    estatus: afirmado
+    survived_from: r2
+    inferida_por: i1
+  - txt: 'Orbilon Technologies (proveedor, 2026-10-07) propone cobrar los proyectos
+      de IA en hibrido: descubrimiento o piloto corto de pago a precio fijo, construccion
+      por tiempo y materiales con tope, y precio fijo para el trabajo estable.'
+    tipo: claim
+    estatus: afirmado
+    survived_from: r3
+    inferida_por: i1
+  - txt: Orbilon Technologies (proveedor, 2026-10-07) recomienda que el contrato fije
+      criterios de exito medibles y una salida definida tras el descubrimiento, en
+      la que el cliente conserva los hallazgos, el codigo escrito y el conjunto de
+      evaluacion.
+    tipo: claim
+    estatus: afirmado
+    survived_from: r3
+    inferida_por: i1

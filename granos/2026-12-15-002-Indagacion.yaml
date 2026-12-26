@@ -1,0 +1,194 @@
+ek_chuah_aec:
+  meta:
+    schema_version: aec-1
+    session_id: 2026-12-15-002-Indagacion
+    consolidado_por: Guardian
+    project: ek-chuah
+  inscripciones:
+  - local_id: i1
+    premisa: 'El grafo afirma desde el 2026-12-11 (afirmacion 276ff5b6...) que la
+      Red Nacional de Caminos "+ API de Ruteo" son capas oficiales "descargables en
+      local". La Revision del reporte v0.5 dejo la API sin verificar. Hueco: la API
+      de Ruteo del INEGI, ¿se descarga o es un servicio en linea al que se le envian
+      las consultas?
+
+      '
+    busqueda:
+    - INEGI API de Ruteo Red Nacional de Caminos servicio web token
+    resultados_crudos:
+    - fuente: inegi.org.mx/servicios/Ruteo/Default.html (pagina oficial 'API de Ruteo')
+      texto: que deberá utilizar en cada una de las peticiones hacia la API
+    conclusion: 'Lectura: la API de Ruteo es un servicio web en linea. La pagina oficial
+      la documenta como peticiones por metodo POST a direcciones de gaia.inegi.org.mx/sakbe_v3.1,
+      con un token de 36 caracteres que se obtiene por correo y viaja en cada peticion.
+      La misma pagina dice que lo que se descarga gratis es la Red Nacional de Caminos
+      en Shapefile. Por tanto "descargable en local" vale para la red, no para la
+      API: usar la API envia origen y destino a servidores del INEGI. Toca la afirmacion
+      276ff5b6... del grafo; su revision formal se deja a un grano aparte. Riesgo
+      aceptado: la pagina se muestra por pestanas y el texto visible (5,179 caracteres)
+      es menor que el servido (27,174); las frases que sostienen la lectura estan
+      en el HTML servido, que es lo que baja el actor local.
+
+      '
+    inferidor:
+      model: cowork/claude-fable-5-2
+      ts: '2026-12-15T19:22:30-06:00'
+  - local_id: i2
+    premisa: 'El grafo afirma desde el 2026-12-11 (afirmacion 01b5139f...) que la
+      poda inicial usa mRMR "(informacion mutua: maxima relevancia, minima redundancia)".
+      La boveda de notas registro el 2026-12-13 que el paquete usa otras medidas por
+      defecto. Hueco: que medidas de relevancia y redundancia trae por defecto el
+      codigo vigente de smazzanti/mrmr.
+
+      '
+    busqueda:
+    - smazzanti mrmr mrmr_classif relevance redundancy default
+    resultados_crudos:
+    - fuente: raw.githubusercontent.com smazzanti/mrmr, mrmr/pandas.py (rama main)
+      texto: relevance='f', redundancy='c', denominator='mean',
+    conclusion: 'Lectura: las firmas de mrmr_classif y mrmr_regression traen por defecto
+      relevance ''f'' y redundancy ''c''; el docstring del mismo archivo los nombra
+      f-statistic y Pearson correlation. Con los valores por defecto el paquete no
+      usa informacion mutua; la informacion mutua es del articulo de Peng, Long y
+      Ding (2005), no de esta implementacion. La busqueda devolvio el repositorio;
+      el archivo fuente se alcanzo desde ahi. Es la rama main, sin etiqueta de version:
+      la afirmacion queda atada a la version capturada. Toca la afirmacion 01b5139f...
+      del grafo; su revision formal se deja a un grano aparte.
+
+      '
+    inferidor:
+      model: cowork/claude-fable-5-2
+      ts: '2026-12-15T19:22:30-06:00'
+  - local_id: i3
+    premisa: 'Los documentos de estudio del reporte de capas correlacionadas dicen
+      que boruta_py corrige por pruebas multiples "primero" con Benjamini-Hochberg
+      y "despues" con Bonferroni. Hueco: como combina el codigo los dos pasos cuando
+      two_step esta activo.
+
+      '
+    busqueda:
+    - boruta_py two_step Benjamini Hochberg Bonferroni
+    resultados_crudos:
+    - fuente: raw.githubusercontent.com scikit-learn-contrib/boruta_py, boruta/boruta_py.py
+        (rama master)
+      texto: combine the two multi corrections, and get indexes
+    conclusion: 'Lectura: en el metodo _do_tests, con two_step activo (valor por defecto
+      True), el codigo calcula la correccion FDR de Benjamini/Hochberg (_fdrcorrection)
+      sobre los p de aceptar y de rechazar, calcula aparte el umbral de Bonferroni
+      alpha entre el numero de iteracion, y multiplica los dos resultados (to_accept
+      *= to_accept2). El producto de dos mascaras booleanas es un Y logico: una variable
+      se decide solo si pasa las dos pruebas a la vez; no es una prueba aplicada sobre
+      lo que dejo la otra. Sin two_step el umbral es alpha entre el total de variables.
+      Es la rama master. El Estratega leyo lo mismo ese dia en el paquete 0.4.3 de
+      PyPI, como lectura independiente. La busqueda devolvio la pagina del paquete;
+      el archivo fuente se alcanzo desde su repositorio.
+
+      '
+    inferidor:
+      model: cowork/claude-fable-5-2
+      ts: '2026-12-15T19:22:30-06:00'
+  - local_id: i4
+    premisa: 'El reporte v0.5 dice que Presidio ofrece cifrado reversible de PII "en
+      texto libre e imagenes". La afirmacion del grafo sobre Presidio (37935bab...)
+      solo habla de texto libre. Hueco: que hace el modulo de imagenes de Presidio
+      segun su documentacion.
+
+      '
+    busqueda:
+    - Presidio image redactor beta redact PII text in images
+    resultados_crudos:
+    - fuente: raw.githubusercontent.com microsoft/presidio, docs/image-redactor/index.md
+        (rama main)
+      texto: a Python based module for detecting and redacting PII text entities in
+        images
+    conclusion: 'Lectura: el modulo de imagenes detecta y redacta texto PII en imagenes,
+      y su documentacion avisa que el paquete sigue en beta y no esta listo para produccion.
+      El archivo fuente de esa documentacion no contiene las palabras encrypt, decrypt
+      ni reversible. Por tanto el cifrado reversible que el reporte extiende a imagenes
+      no esta documentado para ese modulo. Limite: que la documentacion no lo describa
+      no prueba que el codigo no lo ofrezca; el codigo del modulo no se leyo. Dato
+      de enlace: la busqueda devolvio microsoft.github.io/presidio/image-redactor,
+      que al capturar respondia 404; la documentacion viva esta en presidio.dataprivacystack.org
+      (asi lo declara site_url en mkdocs.yml del repositorio), donde las unicas menciones
+      de cifrado de la pagina son titulos del menu de navegacion. Por eso el ancla
+      es el archivo fuente del repositorio y no la pagina.
+
+      '
+    inferidor:
+      model: cowork/claude-fable-5-2
+      ts: '2026-12-15T19:22:30-06:00'
+  necesidad:
+    pregunta: 'Que dicen el codigo y la documentacion oficial sobre cuatro puntos
+      que el reporte de capas de datos correlacionados (v0.5) y sus documentos de
+      estudio dan por ciertos: si la API de Ruteo del INEGI se descarga o es servicio
+      en linea, que medidas usa mRMR por defecto, como combina boruta_py su correccion
+      en dos pasos y si Presidio cifra imagenes.
+
+      '
+    gatillo: explicito:'prepara el grano apegado al protocolo vigente' (Guardian,
+      2026-12-15, tras preguntar 'no hay material para un grano?')
+    origen_nodo: null
+  consultas:
+  - formulacion: INEGI API de Ruteo Red Nacional de Caminos servicio web token
+    referencias:
+    - local_id: r1
+      url: https://www.inegi.org.mx/servicios/Ruteo/Default.html
+      content_hash: 7692ff0fc88779abf1ae7491afac3eaf5d139627fa383d945be873c0d48f5a0e
+      capture_ts: '2026-12-25T18:27:46'
+      fecha_fuente: capture
+      estatus: viva
+  - formulacion: smazzanti mrmr mrmr_classif relevance redundancy default
+    referencias:
+    - local_id: r2
+      url: https://raw.githubusercontent.com/smazzanti/mrmr/main/mrmr/pandas.py
+      content_hash: 78e7d52d6e10701d5665d95198d8074f026efdf44fe3ee0924782ec4f8e1d329
+      capture_ts: '2026-12-25T18:27:47'
+      fecha_fuente: capture
+      estatus: viva
+  - formulacion: boruta_py two_step Benjamini Hochberg Bonferroni
+    referencias:
+    - local_id: r3
+      url: https://raw.githubusercontent.com/scikit-learn-contrib/boruta_py/master/boruta/boruta_py.py
+      content_hash: 91682bd8c50a2677ec71462d11ea85f78378f56bb7ab77881879fc5e115159dd
+      capture_ts: '2026-12-25T18:27:48'
+      fecha_fuente: capture
+      estatus: viva
+  - formulacion: Presidio image redactor beta redact PII text in images
+    referencias:
+    - local_id: r4
+      url: https://raw.githubusercontent.com/microsoft/presidio/main/docs/image-redactor/index.md
+      content_hash: a187570908950eb59f104eda2eee6c2d7363a409a476e29092f9bd0427b88fc7
+      capture_ts: '2026-12-25T18:27:48'
+      fecha_fuente: capture
+      estatus: viva
+  afirmaciones:
+  - txt: 'La API de Ruteo del INEGI es un servicio web en linea: cada busqueda o ruta
+      es una peticion POST con token a servidores del INEGI (direcciones sakbe_v3.1).
+      Lo que se descarga para uso local es la Red Nacional de Caminos en Shapefile,
+      no la API.'
+    tipo: claim
+    estatus: afirmado
+    survived_from: r1
+    inferida_por: i1
+  - txt: El paquete mrmr_selection (smazzanti/mrmr) usa por defecto estadistico F
+      para la relevancia y correlacion de Pearson para la redundancia en mrmr_classif
+      y mrmr_regression; con los valores por defecto no usa informacion mutua.
+    tipo: claim
+    estatus: afirmado
+    survived_from: r2
+    inferida_por: i2
+  - txt: 'En boruta_py, con two_step activo (valor por defecto), una variable se acepta
+      o se rechaza solo si pasa a la vez la correccion FDR de Benjamini-Hochberg y
+      el umbral de Bonferroni alpha entre el numero de iteracion: el codigo multiplica
+      los dos resultados.'
+    tipo: claim
+    estatus: afirmado
+    survived_from: r3
+    inferida_por: i3
+  - txt: El modulo de imagenes de Presidio (presidio-image-redactor) detecta y redacta
+      texto PII en imagenes y su documentacion lo declara en beta, no listo para produccion;
+      esa documentacion no describe cifrado ni operacion reversible para imagenes.
+    tipo: claim
+    estatus: afirmado
+    survived_from: r4
+    inferida_por: i4

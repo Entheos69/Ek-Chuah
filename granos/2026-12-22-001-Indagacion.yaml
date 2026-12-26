@@ -1,0 +1,97 @@
+ek_chuah_aec:
+  meta:
+    schema_version: aec-1
+    session_id: 2026-12-22-001-Indagacion
+    consolidado_por: Guardian
+    project: ek-chuah
+  inscripciones:
+  - local_id: i1
+    premisa: 'El Guardian propuso "aplanar el piso" de INDUCOP volviendo las paginas
+      datos (JSON) bidireccionales, leidos y escritos por un interprete. Hueco: saber
+      si ese paradigma ya existe con nombre, cual es su patron, si la mitad de ESCRITURA
+      esta resuelta, y que prior-art tiene en Django (nuestro stack).
+
+      '
+    busqueda:
+    - server-driven UI JSON schema render pages component registry bidirectional read
+      write 2025
+    - Wagtail StreamField pages as JSON blocks Django vs Puck Builder.io visual editor
+    resultados_crudos:
+    - fuente: weweb.io (Server-Driven UI guide, actualizado 2026-09-08)
+      texto: This description, often a JSON payload, tells the app which components
+        to display
+    - fuente: docs.wagtail.org (StreamField topics, v7.1)
+      texto: the StreamField content is stored as JSON
+    conclusion: 'El paradigma existe y se llama Server-Driven UI (SDUI): el servidor
+      manda un JSON que describe que componentes mostrar y el cliente los renderiza
+      mapeando nombres a un registro de componentes que YA conoce (ante un tipo desconocido,
+      lo salta o da fallback). Su prior-art en Django es Wagtail StreamField, que
+      almacena la pagina como JSON = secuencia de bloques tipados definidos en Python
+      y renderizados por templates. La mitad de LECTURA (JSON->pagina) esta muy cartografiada;
+      la de ESCRITURA (pagina->JSON por el mismo esquema) casi no aparece en la web,
+      luego la bidireccionalidad que pide el Guardian es la mitad por disenar, no
+      por copiar. Para INDUCOP el registro = nuestros atomos/moleculas/organismos;
+      aplica a la capa COMPOSICIONAL, no a los cuerpos editoriales bespoke. Nota de
+      honestidad: el termino "allowlist/trusted registry" para el registro aparece
+      en fuentes secundarias NO capturadas verbatim (medium, weskill), NO en weweb;
+      aqui solo se afirma lo citado.
+
+      '
+    inferidor:
+      model: code/claude-opus-4-8
+      ts: '2026-12-22T13:40:00-06:00'
+  necesidad:
+    pregunta: 'Existe un paradigma establecido de "pagina como datos" bidireccional
+      con interprete, cual es su patron (registro de componentes, schema versionado),
+      esta resuelta la mitad de escritura, y cual es su prior-art en Django?
+
+      '
+    gatillo: explicito:'Investiga en la web' + '1. Percistir el grano' (Guardian,
+      2026-12-22)
+    origen_nodo: null
+  consultas:
+  - formulacion: server-driven UI JSON schema render pages component registry bidirectional
+      read write 2025
+    referencias:
+    - local_id: r1
+      url: https://www.weweb.io/blog/server-driven-ui-guide-architecture-examples
+      content_hash: 57eb10718621cb2780c668c03448eb3864e3f1e01b634507e61f723222a4f998
+      capture_ts: '2026-12-25T18:29:55'
+      fecha_fuente: capture
+      estatus: viva
+  - formulacion: Wagtail StreamField pages as JSON blocks Django vs Puck Builder.io
+      visual editor
+    referencias:
+    - local_id: r2
+      url: https://docs.wagtail.org/en/7.1/topics/streamfield.html
+      content_hash: f756d424c21c63b6998b87d864be30234f95ba3cf5431c0d4a2a3d731a0acfc0
+      capture_ts: '2026-12-25T18:29:56'
+      fecha_fuente: capture
+      estatus: viva
+  afirmaciones:
+  - txt: 'Server-Driven UI (SDUI): el servidor envia un JSON que describe que componentes
+      mostrar, y el cliente los renderiza mapeando los nombres recibidos a un registro
+      de componentes que ya conoce.
+
+      '
+    tipo: claim
+    estatus: afirmado
+    survived_from: r1
+    inferida_por: i1
+  - txt: 'En SDUI, si el cliente encuentra un bloque de un tipo que no reconoce, debe
+      saltarlo o mostrar un fallback en vez de romper la pantalla.
+
+      '
+    tipo: claim
+    estatus: afirmado
+    survived_from: r1
+    inferida_por: i1
+  - txt: 'Wagtail StreamField (Django) es prior-art de "pagina como datos": almacena
+      el contenido de la pagina como JSON, una secuencia de bloques tipados definidos
+      en Python y renderizados por templates.
+
+      '
+    tipo: claim
+    estatus: afirmado
+    survived_from: r2
+    inferida_por: i1
