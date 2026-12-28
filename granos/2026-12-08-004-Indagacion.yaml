@@ -1,0 +1,142 @@
+ek_chuah_aec:
+  meta:
+    schema_version: aec-1
+    session_id: 2026-12-08-004-Indagacion
+    consolidado_por: Guardian
+    project: ek-chuah
+  inscripciones:
+  - local_id: i1
+    premisa: 'Para alimentar el motor local-first [AEC-2] y el stack ML/optimizacion
+      [AEC-3] sin inflar ruido ni riesgo de re-identificacion multicapa [AEC-1], necesitamos
+      evaluar una estrategia dual de capas externas: (a) fuentes globales abiertas
+      (flexibilidad + referente de control contra desviaciones cuando terceros dominan
+      una capa); (b) catalogo acotado a Mexico para velocidad y poda inicial; y (c)
+      metodos de poda (mRMR, Boruta) y auditoria de sesgo/desviacion de terceros.
+
+      '
+    busqueda:
+    - Overture Maps GeoParquet DuckDB OpenStreetMap open geospatial commercial logistics
+      layers license
+    - INEGI DENUE API Red Nacional de Caminos Marco Geoestadistico AGEB Censos Economicos
+      datos abiertos descarga Mexico
+    - feature selection pruning high dimensional layers mutual information mRMR Boruta
+      third-party data bias audit python
+    resultados_crudos:
+    - fuente: overturemaps.org
+      texto: standard themes (Transportation, Places, Buildings, Divisions, Addresses)
+        ... GeoParquet
+    - fuente: inegi.org.mx/app/descarga/
+      texto: Descarga Masiva del INEGI ... DENUE ... mas de 5 millones de establecimientos
+    - fuente: inegi.org.mx/app/api/
+      texto: Herramientas para Desarrolladores y APIs del INEGI ... API de Ruteo
+    - fuente: github.com/danielhomola/boruta_py (Boruta)
+      texto: all-relevant wrapper method ... compares original features against randomized
+        shadow features
+    conclusion: 'Lectura de Antigravity (propuesta sujeta a confirmacion del Guardian):
+      (1) Aproximacion General: Overture Maps Foundation provee capas globales en
+      GeoParquet consultables directo desde DuckDB (httpfs + spatial) por bounding
+      box, con IDs estables GERS. Matiz de licencia: CDLA Permissive v2.0 en temas
+      sin copyleft (p. ej. Places comerciales) vs. ODbL 1.0 en temas derivados de
+      OSM (Transportation, parte de Buildings: uso interno flexible, redistribucion
+      con atribucion/share-alike). Mas alla de la flexibilidad geografica, Overture/OSM
+      actua como referente neutro para auditar desviaciones y sesgos cuando terceros
+      dominan una capa comercial o local. (2) Aproximacion Acotada (Mexico): INEGI
+      provee cuatro capas oficiales de alta densidad (DENUE >5M establecimientos con
+      SCIAN y estrato, Red Nacional de Caminos + API de Ruteo, Marco Geoestadistico/AGEB
+      y Censos Economicos), descargables en local para proyectar a H3 [AEC-2] y acelerar
+      pre-analisis y poda. (3) Poda inicial y auditoria de terceros: combinar mRMR
+      (filtro rapido por informacion mutua: maxima relevancia, minima redundancia)
+      + Boruta (seleccion all-relevant contra shadow features) antes de cruzar capas
+      pesadas evita ruido y reduce superficie de ataque de enlace [AEC-1]. La auditoria
+      de terceros se realiza mediante ablacion por capa (con vs. sin capa externa)
+      + contraste contra el referente global/oficial + sensibilidad Sobol [AEC-2].
+
+      '
+    inferidor:
+      model: antigravity/gemini-4-neon
+      ts: '2026-12-08T13:46:54-06:00'
+  necesidad:
+    pregunta: 'Que fuentes abiertas de capas externas (enfoque dual: global + acotado
+      a Mexico) y que metodos de poda inicial y auditoria de sesgo de terceros permiten
+      enriquecer el modelado comercial/logistico sin perder velocidad ni introducir
+      desviaciones ocultas (Frente D).
+
+      '
+    gatillo: explicito:'En este punto necesitamos ambas aproximaciones... Vamos por
+      1 y 2 en orden' (Guardian, 2026-12-08)
+    origen_nodo: null
+  consultas:
+  - formulacion: Overture Maps GeoParquet DuckDB OpenStreetMap open geospatial commercial
+      logistics layers license
+    referencias:
+    - local_id: r1
+      url: https://overturemaps.org/
+      content_hash: ae208cf8fb2dba2aa4e0d264dc40cb53aa6b00d89bf15ffb2282380751672799
+      capture_ts: '2026-12-11T14:41:29'
+      fecha_fuente: capture
+      estatus: viva
+  - formulacion: INEGI DENUE API Red Nacional de Caminos Marco Geoestadistico AGEB
+      Censos Economicos datos abiertos descarga Mexico
+    referencias:
+    - local_id: r2
+      url: https://www.inegi.org.mx/app/descarga/
+      content_hash: 92bfaa9d026d8c6fa7ed3c01871db4b838d8b02013c1465d6f99bb16452c3b20
+      capture_ts: '2026-12-11T14:41:29'
+      fecha_fuente: capture
+      estatus: viva
+    - local_id: r3
+      url: https://www.inegi.org.mx/app/api/
+      content_hash: f751a45e9e3b3d361882d8fd01d0b80dc30483c632cf96e5b48ab9e6a8d7e20d
+      capture_ts: '2026-12-11T14:41:31'
+      fecha_fuente: capture
+      estatus: viva
+  - formulacion: feature selection pruning high dimensional layers mutual information
+      mRMR Boruta third-party data bias audit python
+    referencias:
+    - local_id: r4
+      url: https://github.com/scikit-learn-contrib/boruta_py
+      content_hash: 6ad57fdc04863879c8897a4415b6454dc57f3b57a8ffbc7e7e09e19535878bb5
+      capture_ts: '2026-12-11T14:41:32'
+      fecha_fuente: capture
+      estatus: viva
+  afirmaciones:
+  - txt: 'Overture Maps Foundation entrega capas globales en GeoParquet (Transportation,
+      Places, Buildings, Divisions, Addresses) consultables por bounding box directo
+      desde DuckDB; aplica CDLA Permissive v2.0 en temas no-copyleft y ODbL 1.0 en
+      temas derivados de OpenStreetMap (uso interno flexible; share-alike al redistribuir).
+
+      '
+    tipo: claim
+    estatus: afirmado
+    survived_from: r1
+    inferida_por: i1
+  - txt: 'Mantener una capa global abierta (Overture/OSM) junto a fuentes acotadas
+      locales funciona como referente de control para detectar desviaciones, huecos
+      de cobertura o sesgos cuando terceros dominan una capa y determinan silenciosamente
+      el modelado.
+
+      '
+    tipo: decision
+    estatus: afirmado
+    survived_from: r1
+    inferida_por: i1
+  - txt: 'Para Mexico, el ecosistema abierto del INEGI (DENUE con >5M de establecimientos
+      por SCIAN/estrato, Red Nacional de Caminos + API de Ruteo, Marco Geoestadistico/AGEB
+      y Censos Economicos) provee capas oficiales descargables en local para indexar
+      en H3 y habilitar pre-analisis rapido.
+
+      '
+    tipo: claim
+    estatus: afirmado
+    survived_from: r2
+    inferida_por: i1
+  - txt: 'La poda inicial de capas mediante mRMR (informacion mutua: maxima relevancia,
+      minima redundancia) y Boruta (comparacion contra shadow features) reduce tiempo
+      de computo y evita inflar la superficie de re-identificacion multicapa [AEC-1];
+      la ablacion por capa + Sobol [AEC-2] audita desviaciones atribuibles a terceros.
+
+      '
+    tipo: decision
+    estatus: afirmado
+    survived_from: r4
+    inferida_por: i1

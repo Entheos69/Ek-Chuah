@@ -1,0 +1,277 @@
+ek_chuah_aec:
+  meta:
+    schema_version: aec-1
+    session_id: 2026-12-01-001-Indagacion
+    consolidado_por: PENDIENTE
+    project: ek-chuah
+  inscripciones:
+  - local_id: i1
+    premisa: 'Auditar, ampliar y anclar a fuentes web verificables (HTTP 200) la investigacion
+      preliminar de Gemini (Modulos.MD) sobre tres modulos operativos de sistemas
+      electricos en tractocamiones: (1) Modulo de Luces PACCAR P21-1012 / P21-1019,
+      (2) ICU / CECU Kenworth 2007-2011 (NAMUX), y (3) CPC4 Freightliner / Detroit
+      Diesel, con foco en especificaciones OEM, pinouts, fallas y viabilidad comercial
+      de reparacion o sustitucion.
+
+      '
+    busqueda:
+    - '"P21-1012-402" OR "P21-1019-303" Kenworth light control module turn stalk connector
+      Tyco AMP'
+    - '"1-967625-2" "1-967622-5" TE Connectivity AMP Junior Power Timer datasheet
+      digikey'
+    - Kenworth ICU CECU NAMUX1 NAMUX2 "Q21-1029" "P30-1002" connector A B C D E I-CAN
+      ESA
+    - Freightliner Detroit Diesel CPC4 "RA0034461002" OR "RA0064463402" X1 X2 X3 X4
+      pinout PT-CAN BGA failure repair cost
+    - Freightliner CPC4 OEM replacement price shortage "A0044462502" OR "RA0034461002"
+      repair "circuitboardmedics" OR "xemodex" OR "the-ecu-pro"
+    resultados_crudos:
+    - fuente: thetruckersreport.com (PACCAR drawing P21-1012-01 PDF)
+      texto: 'OPERATIONAL VOLTAGE RANGE: 9-16VDC. OPERATIONAL TEMPERATURE RANGE: -40C
+        TO +70C.'
+    - fuente: thetruckersreport.com (PACCAR drawing P21-1012-01 PDF)
+      texto: 'TURN SIGNAL AND HAZARD FLASH RATE: 85 PER MINUTE.'
+    - fuente: rapidonline.com (TE 1-967622-5)
+      texto: TE Connectivity - 1-967622-5 - TE 1-967622-5 Junior Power Timer Housing
+        3 x 4P Grey
+    - fuente: jimcontent.com (PACCAR PM819023/KM815057 Service Manual PDF)
+      texto: Replacing the CECU results in the odometer being reset.
+    - fuente: jimcontent.com (PACCAR PM819023/KM815057 Service Manual PDF)
+      texto: Software versions are not backwards compatible
+    - fuente: partsfinderq.com (Q21-1029-1-130)
+      texto: 'Genuine Paccar Cab Control Module MPN: Q21-1029-1-130.'
+    - fuente: xemodex.com (CPC4 Module Repair For Freightliner)
+      texto: SPN 609/FMI 12 "CPC Hardware Failure"
+    - fuente: circuitboardmedics.com (Freightliner Cascadia CPC4 Repair)
+      texto: $1,199.99 & 3 Year Warranty
+    - fuente: truckecm.com (CPC4 Module Resources)
+      texto: Specifically for CPC4 you can find them commonly on 2014-2019 Freightliner
+        Cascadia
+    - fuente: forcetruckparts.com (RA0034461002)
+      texto: 'OEM Part Number: RA0034461002, A0034461002001, A0034461002002, A0034461002003'
+    conclusion: 'Lectura de Antigravity (2026-12-01): se recuperaron dos documentos
+      primarios OEM completos en PDF (plano PACCAR P21-1012-01 con los 33 pines y
+      manual de servicio PACCAR PM819023/KM815057 con la matriz ICU/CECU/CECU2/CECU3
+      y los 134 pines de conectores A-E) mas fuentes vivas HTTP 200 para CPC4 (XeMODeX,
+      Circuit Board Medics, Truck ECM, Force Truck Parts) y conectores TE JPT. Se
+      refutaron errores del borrador Modulos.MD: el P21-1012 usa dos conectores (21+12=33
+      pines), no uno de 16 vias; el propio plano OEM P21-1012 contiene una errata
+      en la nota de pines puenteados al intercambiar 12-way y 21-way en la linea de
+      masa comun; y los numeros de hardware CECU son Q21-1055/Q21-1075/Q21-1076 (no
+      solo software P30-1002). Comercialmente, P21-1012/1019 es el candidato mas viable
+      para sustitucion electronica propia (sin bus CAN ni licencia OEM), mientras
+      CECU y CPC4 presentan barreras fuertes de software/flasheo propietario (ESA
+      / DDDL) que favorecen el modelo de reparacion/remanufactura en banco sobre la
+      sustitucion desde cero.
+
+      '
+    inferidor:
+      model: antigravity/gemini-4-neon
+      ts: '2026-12-01T08:52:00'
+  necesidad:
+    pregunta: 'Cuales son las especificaciones OEM verificables, arquitecturas de
+      conectores/redes, fallas tipicas, precios de mercado y viabilidad comercial
+      de los tres modulos operativos de tractocamion (PACCAR P21-1012/P21-1019, Kenworth
+      ICU/CECU NAMUX y Freightliner/Detroit Diesel CPC4), y que fuentes web durables
+      permiten anclar y corregir la investigacion preliminar de Gemini.
+
+      '
+    gatillo: 'explicito:''Analizaremos una investigacion de Gemini sobre tres modulos:
+      1. Debe ser ampliada y mejorada. 2. Debemos rastrear las fuentes de informacion
+      para poblar el grano correspondiente (gemini no pudo hacerlo).'' (Guardian,
+      2026-12-01)'
+    origen_nodo: null
+  consultas:
+  - formulacion: '"P21-1012-402" OR "P21-1019-303" Kenworth light control module turn
+      stalk connector Tyco AMP'
+    referencias:
+    - local_id: r1
+      url: https://www.thetruckersreport.com/truckingindustryforum/attachments/p21-1012-pdf.350946/
+      content_hash: MATERIALIZAR
+      capture_ts: MATERIALIZAR
+      fecha_fuente: capture
+      estatus: viva
+  - formulacion: '"1-967625-2" "1-967622-5" TE Connectivity AMP Junior Power Timer
+      datasheet digikey'
+    referencias:
+    - local_id: r2
+      url: https://www.rapidonline.com/te-1-967622-5-junior-power-timer-housing-3-x-4p-grey-63-7380
+      content_hash: MATERIALIZAR
+      capture_ts: MATERIALIZAR
+      fecha_fuente: capture
+      estatus: viva
+  - formulacion: Kenworth ICU CECU NAMUX1 NAMUX2 "Q21-1029" "P30-1002" connector A
+      B C D E I-CAN ESA
+    referencias:
+    - local_id: r3
+      url: https://sd652bdd95dd972a2.jimcontent.com/download/version/1646679882/module/11656337472/name/Kenworth%20Trucks%20Multiplexed%20Electrical%20System%20Service%20Manual%20with%20DTC.pdf
+      content_hash: MATERIALIZAR
+      capture_ts: MATERIALIZAR
+      fecha_fuente: capture
+      estatus: viva
+    - local_id: r4
+      url: https://partsfinderq.com/products/q21-1029-1-130-genuine-paccar-cab-control-module
+      content_hash: MATERIALIZAR
+      capture_ts: MATERIALIZAR
+      fecha_fuente: capture
+      estatus: viva
+  - formulacion: Freightliner Detroit Diesel CPC4 "RA0034461002" OR "RA0064463402"
+      X1 X2 X3 X4 pinout PT-CAN BGA failure repair cost
+    referencias:
+    - local_id: r5
+      url: https://truckecm.com/cpc4-module-resources/
+      content_hash: MATERIALIZAR
+      capture_ts: MATERIALIZAR
+      fecha_fuente: capture
+      estatus: viva
+    - local_id: r6
+      url: https://forcetruckparts.com/products/ra0034461002-genuine-detroit-diesel-%C2%AE-cpc-module-cpc4-nafta
+      content_hash: MATERIALIZAR
+      capture_ts: MATERIALIZAR
+      fecha_fuente: capture
+      estatus: viva
+  - formulacion: Freightliner CPC4 OEM replacement price shortage "A0044462502" OR
+      "RA0034461002" repair "circuitboardmedics" OR "xemodex" OR "the-ecu-pro"
+    referencias:
+    - local_id: r7
+      url: https://xemodex.com/us/product/cpc4-module-repair-for-freightliner/
+      content_hash: MATERIALIZAR
+      capture_ts: MATERIALIZAR
+      fecha_fuente: capture
+      estatus: viva
+    - local_id: r8
+      url: https://circuitboardmedics.com/freightliner-cascadia-cpc4-module-repair/
+      content_hash: MATERIALIZAR
+      capture_ts: MATERIALIZAR
+      fecha_fuente: capture
+      estatus: viva
+  afirmaciones:
+  - txt: 'El modulo de control de luces y palanca direccional PACCAR P21-1012 opera
+      de 9 a 16 VDC y -40 C a +70 C con conformal coating, emplea dos conectores (21
+      vias 1-967625-2 con contraparte P20-1132-1621 y 12 vias 1-967622-5 con contraparte
+      P20-1132-1312, total 33 pines y sin bus CAN), destella a 85 ciclos/min (ciclo
+      de trabajo 50 % hasta 16 A y 35 % arriba de 16 A, maximo 9 focos #1156/#1157)
+      e incluye proteccion de corto en luces bajas con respaldo automatico en luces
+      altas tras hasta 5 reintentos de 1 s.'
+    tipo: claim
+    estatus: afirmado
+    survived_from: r1
+    inferida_por: i1
+  - txt: En el plano OEM P21-1012-01, las entradas de velocidad de limpiaparabrisas
+      (21-way Pin 7, 52 mA) y direccionales izquierda/derecha (21-way Pin 11, 29 mA)
+      operan por escalera resistiva (resistor ladder), existe respaldo de alimentacion
+      del controlador en 21-way Pin 19 y 12-way Pines 8 y 11 ante perdida de bateria
+      principal en 12-way Pin 2, y la nota de pines internamente puenteados contiene
+      una errata tipografica al intercambiar los conectores de la masa comun (fisicamente
+      21-way Pin 20 y 12-way Pin 1).
+    tipo: claim
+    estatus: afirmado
+    survived_from: r1
+    inferida_por: i1
+  - txt: El conector 1-967622-5 corresponde a la familia TE Connectivity AMP Junior
+      Power Timer (JPT) de 12 posiciones (matriz 3x4, paso 5.00 mm, PBT con fibra
+      de vidrio), confirmando disponibilidad comercial de contrapartes para fabricacion
+      de arneses de banco o modulos sustitutos.
+    tipo: claim
+    estatus: afirmado
+    survived_from: r2
+    inferida_por: i1
+  - txt: En el manual de servicio PACCAR PM819023/KM815057, la evolucion de controladores
+      de cabina distingue ICU (Q21-1029-X-XXX, SW P30-1003-XXX, 2005-2006), CECU/CECU2
+      (Q21-1055-X-XXX y Q21-1075-X-XXX, SW P30-1002-XXX, 2007-2009), CECU3 (Q21-1076-X-XXX,
+      SW P30-1008-XXX, 2010+) y CECU3 con Chassis Node (Q21-1076 + Q21-1077, SW P30-1009/P30-1011),
+      donde -X denota revision de hardware y -XXX version de bootloader.
+    tipo: claim
+    estatus: afirmado
+    survived_from: r3
+    inferida_por: i1
+  - txt: El CECU de PACCAR centraliza 134 pines en cinco conectores (A=9, B=24, C=52,
+      D=40, E=9) y enruta hasta siete redes CAN (V-CAN, D-CAN, F-CAN, I-CAN, C-CAN,
+      B-CAN, E-CAN); sus versiones de software no son retrocompatibles, un CECU sin
+      software correcto inmoviliza el vehiculo y reemplazar el CECU reinicia el odometro.
+    tipo: claim
+    estatus: afirmado
+    survived_from: r3
+    inferida_por: i1
+  - txt: El modulo Q21-1029-1-130 figura en catalogo comercial de refacciones como
+      modulo de control de cabina PACCAR genuino (familia ICU), confirmando la trazabilidad
+      comercial de los numeros de parte OEM.
+    tipo: claim
+    estatus: afirmado
+    survived_from: r4
+    inferida_por: i1
+  - txt: El Common Powertrain Controller CPC4 (Freightliner Cascadia 2014-2019 con
+      motores Detroit Diesel) gestiona la interfaz de cabina del tren motriz (acelerador,
+      arranque y comunicacion de red); sus fallas de hardware producen no-arranque,
+      perdida de aceleracion y perdida de comunicacion diagnostica, y existen servicios
+      especializados de reparacion en banco con entrega en 1 a 2 dias.
+    tipo: claim
+    estatus: afirmado
+    survived_from: r5
+    inferida_por: i1
+  - txt: El numero de parte OEM Detroit Diesel RA0034461002 (CPC4 Nafta) cruza directamente
+      con las variantes de fabrica A0034461002001, A0034461002002 y A0034461002003.
+    tipo: claim
+    estatus: afirmado
+    survived_from: r6
+    inferida_por: i1
+  - txt: Las fallas tipicas documentadas en servicios de reconstruccion de CPC4 (referencia
+      Continental A2C83553200 / A0034461002 / RA0034461002) incluyen los codigos SPN
+      609/FMI 12 (CPC Hardware Failure), SPN 3510/FMI 4 (alimentacion baja de pedal
+      acelerador), SPN 2623/FMI 8 y SPN 91/FMI 8 (perdida de senal de pedal 1 y 2),
+      con riesgo de corrupcion de software que requiere reprogramacion tras la reparacion.
+    tipo: claim
+    estatus: afirmado
+    survived_from: r7
+    inferida_por: i1
+  - txt: El servicio especializado de reparacion en banco para Freightliner Cascadia
+      CPC4 (2014-2019) se cotiza en el mercado norteamericano alrededor de 1,199.99
+      USD con garantia de 3 anos (Circuit Board Medics), confirmando un margen comercial
+      atractivo frente a reemplazos OEM y demoras de abasto.
+    tipo: claim
+    estatus: afirmado
+    survived_from: r8
+    inferida_por: i1
+reevaluacion:
+  generado: '2026-12-11T14:42:33'
+  bloqueantes: 2
+  avisos: 0
+  sospecha_fabricacion: false
+  instruccion: 'Re-evalua el camino epistemico SIN re-investigar de cero: el contexto
+    esta en este grano. Para cada ref abajo: si sospecha=fabricacion, la cita probablemente
+    no existe -> retira la afirmacion que sostiene o sustituyela con una fuente viva
+    equivalente y verificada; si sospecha=degradacion, sustituye la URL por una roca
+    viva equivalente. Luego re-emite el grano (pon content_hash/capture_ts = MATERIALIZAR
+    en las refs sustituidas).'
+  refs:
+  - local_id: r1
+    url: https://www.thetruckersreport.com/truckingindustryforum/attachments/p21-1012-pdf.350946/
+    estado: HTTP
+    detalle: '403'
+    severidad: BLOQUEANTE
+    sospecha: degradacion
+    sostiene:
+    - 'El modulo de control de luces y palanca direccional PACCAR P21-1012 opera de
+      9 a 16 VDC y -40 C a +70 C con conformal coating, emplea dos conectores (21
+      vias 1-967625-2 con contraparte P20-1132-1621 y 12 vias 1-967622-5 con contraparte
+      P20-1132-1312, total 33 pines y sin bus CAN), destella a 85 ciclos/min (ciclo
+      de trabajo 50 % hasta 16 A y 35 % arriba de 16 A, maximo 9 focos #1156/#1157)
+      e incluye proteccion de corto en luces bajas con respaldo automatico en luces
+      altas tras hasta 5 reintentos de 1 s.'
+    - En el plano OEM P21-1012-01, las entradas de velocidad de limpiaparabrisas (21-way
+      Pin 7, 52 mA) y direccionales izquierda/derecha (21-way Pin 11, 29 mA) operan
+      por escalera resistiva (resistor ladder), existe respaldo de alimentacion del
+      controlador en 21-way Pin 19 y 12-way Pines 8 y 11 ante perdida de bateria principal
+      en 12-way Pin 2, y la nota de pines internamente puenteados contiene una errata
+      tipografica al intercambiar los conectores de la masa comun (fisicamente 21-way
+      Pin 20 y 12-way Pin 1).
+  - local_id: r4
+    url: https://partsfinderq.com/products/q21-1029-1-130-genuine-paccar-cab-control-module
+    estado: HTTP
+    detalle: '429'
+    severidad: BLOQUEANTE
+    sospecha: degradacion
+    sostiene:
+    - El modulo Q21-1029-1-130 figura en catalogo comercial de refacciones como modulo
+      de control de cabina PACCAR genuino (familia ICU), confirmando la trazabilidad
+      comercial de los numeros de parte OEM.

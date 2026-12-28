@@ -1,0 +1,179 @@
+ek_chuah_aec:
+  meta:
+    schema_version: aec-1
+    session_id: 2026-12-08-002-Indagacion
+    consolidado_por: Guardian
+    project: ek-chuah
+  inscripciones:
+  - local_id: i1
+    premisa: 'Al fusionar capas de datos heterogeneas (transaccionales internas, espaciales,
+      de mercado y estrategicas) se enfrenta el compromiso resolucion vs. horizonte
+      y la petrificacion en una foto estatica. Necesitamos verificar: (a) un stack
+      ligero local-first para fusion multirresolucion compatible con [AEC-1: 2026-12-08-001-Indagacion];
+      (b) herramientas abiertas para generacion sistematica de Escenario(X0) (condiciones
+      iniciales/frontera); y (c) metodos matematicos y librerias para detectar capas
+      o patrones independientes/invariantes respecto a Escenario(X0).
+
+      '
+    busqueda:
+    - DuckDB spatial H3 GeoParquet Polars local-first multi-layer geospatial tabular
+      data fusion python
+    - Exploratory Modeling and Analysis EMA workbench scenario discovery Latin Hypercube
+      SALib Sobol sensitivity python
+    - Invariant Causal Prediction ICP Peters Invariant Risk Minimization IRM Arjovsky
+      scenario invariant features machine learning
+    - github duckdb/duckdb license uber/h3 license SALib/SALib license quaquel/EMAworkbench
+      license
+    - '"Invariant Risk Minimization" Arjovsky arxiv id "Causal inference using invariant
+      prediction" Peters Buhlmann Meinshausen arxiv id'
+    resultados_crudos:
+    - fuente: github.com/duckdb/duckdb
+      texto: MIT License ... analytical SQL engine
+    - fuente: github.com/uber/h3
+      texto: Apache License 2.0 ... hierarchical hexagonal geospatial indexing system
+    - fuente: github.com/quaquel/EMAworkbench
+      texto: BSD 3-Clause License ... Exploratory Modeling and Analysis workbench
+    - fuente: github.com/SALib/SALib
+      texto: MIT License ... Sensitivity Analysis Library in Python (Sobol)
+    - fuente: arxiv.org/abs/1501.01332 (Peters et al.)
+      texto: 'Causal inference using invariant prediction: identification and confidence
+        intervals'
+    - fuente: arxiv.org/abs/1907.02893 (Arjovsky et al.)
+      texto: Invariant Risk Minimization
+    conclusion: 'Lectura de Antigravity (propuesta sujeta a confirmacion del Guardian):
+      (1) El stack local-first DuckDB (MIT) + extension spatial + GeoParquet + Polars
+      (Arrow zero-copy) + Uber H3 (Apache-2.0) permite fusionar capas heterogeneas
+      en una laptop sin servidores GIS/Spark. La jerarquia hexagonal de H3 resuelve
+      el salto entre alta resolucion local y horizonte macro (cell_to_parent/children)
+      con joins de enteros. Candado heredado de [AEC-1]: los indices H3 reales revelan
+      ubicacion exacta, por lo que esta fusion corre 100% local y nunca sale a la
+      nube sin seudonimizacion a IDs opacos + matriz OD escalada. (2) EMA Workbench
+      (BSD-3-Clause) formaliza Escenario(X0) como espacio de incertidumbres barrido
+      por Latin Hypercube Sampling (LHS) y Scenario Discovery (PRIM/CART) para hallar
+      umbrales donde una estrategia funciona o quiebra. (3) Para detectar independencia/invarianza
+      de capas respecto a Escenario(X0), SALib (MIT, integrado en EMAworkbench via
+      Samplers.SOBOL) cuantifica efectos de primer orden (S1) y totales (ST): la brecha
+      ST - S1 mide el acoplamiento con X0 (costo N*(2D+2) evaluaciones). En el plano
+      estadistico/causal, ICP (arXiv:1501.01332) e IRM (arXiv:1907.02893) modelan
+      cada X0 como un entorno para aislar relaciones invariantes; dado que ICP es
+      conservador en dato escaso, la combinacion practica recomendada es Sobol (SALib)
+      + prueba de estabilidad de coeficientes/SHAP entre escenarios X0. Todas las
+      URLs (GitHub y arXiv) son de acceso abierto.
+
+      '
+    inferidor:
+      model: antigravity/gemini-4-neon
+      ts: '2026-12-08T13:15:24-06:00'
+  necesidad:
+    pregunta: 'Que stack local-first permite fusionar capas heterogeneas multirresolucion
+      (interno + geo + mercado + estrategico), generar sistematicamente Escenario(X0)
+      y cuantificar que capas o combinaciones son independientes/invariantes respecto
+      a Escenario(X0) (Frente B).
+
+      '
+    gatillo: explicito:'vamos al frente B' + 'Genera el segundo grano' (Guardian,
+      2026-12-08)
+    origen_nodo: null
+  consultas:
+  - formulacion: github duckdb/duckdb license uber/h3 license SALib/SALib license
+      quaquel/EMAworkbench license
+    referencias:
+    - local_id: r1
+      url: https://github.com/duckdb/duckdb
+      content_hash: d5f845e04b174c0382c01135e1c269230cd2af2f22177ecd39b80c7157bb6431
+      capture_ts: '2026-12-11T14:41:14'
+      fecha_fuente: capture
+      estatus: viva
+    - local_id: r2
+      url: https://github.com/uber/h3
+      content_hash: 865f21231544e3904f1437d772ec30f50e67fac968ec7283a32216ab0947a0b9
+      capture_ts: '2026-12-11T14:41:15'
+      fecha_fuente: capture
+      estatus: viva
+    - local_id: r3
+      url: https://github.com/quaquel/EMAworkbench
+      content_hash: 47cee1c9dc02c9654e9267523d1b4e7f8c2df2006fbe4af86f964ae38225dce2
+      capture_ts: '2026-12-11T14:41:16'
+      fecha_fuente: capture
+      estatus: viva
+    - local_id: r4
+      url: https://github.com/SALib/SALib
+      content_hash: fe98bda1321d9cdedb1d3cfac427e31465d345f28c8e0b6b69389bc3bf6ae28f
+      capture_ts: '2026-12-11T14:41:17'
+      fecha_fuente: capture
+      estatus: viva
+  - formulacion: '"Invariant Risk Minimization" Arjovsky arxiv id "Causal inference
+      using invariant prediction" Peters Buhlmann Meinshausen arxiv id'
+    referencias:
+    - local_id: r5
+      url: https://arxiv.org/abs/1501.01332
+      content_hash: 9c8be8b5a92323dea8f235956e34c65b97e62b2035b8d3b577e118722397b325
+      capture_ts: '2026-12-11T14:41:17'
+      fecha_fuente: capture
+      estatus: viva
+    - local_id: r6
+      url: https://arxiv.org/abs/1907.02893
+      content_hash: f9e42e2b99f85a8439452fdffb11d1a799ac3a820ba0bdfb0cec88d068d61a1f
+      capture_ts: '2026-12-11T14:41:17'
+      fecha_fuente: capture
+      estatus: viva
+  afirmaciones:
+  - txt: 'DuckDB (MIT) con extension spatial y GeoParquet mas Polars (Arrow zero-copy)
+      permite fusionar capas tabulares y geoespaciales heterogeneas en local sin servidores
+      GIS ni clusters Spark.
+
+      '
+    tipo: claim
+    estatus: afirmado
+    survived_from: r1
+    inferida_por: i1
+  - txt: 'Uber H3 (Apache-2.0) ofrece una rejilla hexagonal jerarquica multirresolucion
+      que convierte joins geometricos en joins exactos de enteros y puentea alta resolucion
+      vs. horizonte macro; por [AEC-1], los indices H3 reales deben operarse 100%
+      en local y nunca exponerse sin seudonimizacion.
+
+      '
+    tipo: decision
+    estatus: afirmado
+    survived_from: r2
+    inferida_por: i1
+  - txt: 'EMA Workbench (BSD-3-Clause) soporta generacion sistematica de Escenario(X0)
+      mediante Latin Hypercube Sampling (LHS) y Scenario Discovery (PRIM/CART) para
+      identificar los umbrales de X0 donde una estrategia funciona o falla.
+
+      '
+    tipo: claim
+    estatus: afirmado
+    survived_from: r3
+    inferida_por: i1
+  - txt: 'SALib (MIT), integrado en EMA Workbench via Samplers.SOBOL, calcula indices
+      de sensibilidad global de primer orden (S1) y total (ST); la brecha ST - S1
+      mide el acoplamiento con Escenario(X0) y permite detectar capas con efecto independiente
+      del escenario (costo N*(2D+2) evaluaciones).
+
+      '
+    tipo: decision
+    estatus: afirmado
+    survived_from: r4
+    inferida_por: i1
+  - txt: 'Invariant Causal Prediction (ICP, Peters et al., arXiv:1501.01332) formaliza
+      la deteccion de predictores cuya relacion condicional permanece invariante a
+      traves de distintos entornos/escenarios, aunque es conservador en dato escaso
+      y bajo supuestos lineales/SEM.
+
+      '
+    tipo: claim
+    estatus: afirmado
+    survived_from: r5
+    inferida_por: i1
+  - txt: 'Invariant Risk Minimization (IRM, Arjovsky et al., arXiv:1907.02893) extiende
+      la busqueda de invarianza entre entornos a representaciones no lineales para
+      generalizacion fuera de distribucion (OOD); en practica industrial con dato
+      moderado conviene combinar Sobol (SALib) con pruebas de estabilidad de coeficientes/SHAP
+      entre escenarios X0.
+
+      '
+    tipo: decision
+    estatus: afirmado
+    survived_from: r6
+    inferida_por: i1
